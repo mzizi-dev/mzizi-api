@@ -63,6 +63,12 @@ commit
 expect fail "a code change without an entry"
 expect pass "the same change with the no-changelog label" NO_CHANGELOG_LABEL=true
 
+new_repo dependabot-author
+echo '{"name":"example","version":"2.0.0"}' >package.json
+commit
+expect pass "a dependency bump authored by dependabot[bot]" PR_AUTHOR='dependabot[bot]'
+expect fail "the same bump authored by a person" PR_AUTHOR=octocat
+
 new_repo code-with-entry
 echo 'export const x = 2' >src/index.ts
 printf '\n### Changed\n\n- x is 2.\n' >>CHANGELOG.md
