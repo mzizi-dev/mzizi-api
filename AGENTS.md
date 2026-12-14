@@ -150,9 +150,10 @@ Owner's rule, 2026-09-30: "changelogs are super important".
   API, not the commit text.
 - The `changelog / entry required` check (`.github/workflows/changelog.yml`)
   fails a pull request without one. It is exempt for pull requests that touch
-  only `.github/`, lockfiles or lint config, and for pull requests labelled
-  `no-changelog` (pure CI, lint or typo changes). A pull request that moves the
-  pin needs an entry.
+  only `.github/`, lockfiles or lint config, for pull requests labelled
+  `no-changelog` (pure CI, lint or typo changes), and for pull requests
+  authored by `dependabot[bot]`. A pull request that moves the pin needs an
+  entry.
 - The logic is `scripts/changelog-gate.sh`, tested by
   `scripts/changelog-gate.test.sh`. Keep both identical to the copies in the
   other Mzizi repositories.

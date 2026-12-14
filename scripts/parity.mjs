@@ -73,6 +73,24 @@ const HEADERS = [
   "deprecation",
 ];
 
+// The mzizi.dev zone HSTS replaces Strict-Transport-Security on the custom
+// domain (max-age=15552000, no includeSubDomains, no preload; set 2026-12-03).
+// The Worker still sends max-age=63072000; includeSubDomains; preload, which
+// wrangler dev and *.workers.dev return and which the API tests assert.
+// Production parity cannot see the Worker's header, so it does not compare
+// it. A local Worker-against-Worker run still does.
+const baselineHost = (() => {
+  try {
+    return new URL(LIVE).hostname;
+  } catch {
+    return "";
+  }
+})();
+const HEADERS_COMPARED =
+  baselineHost === "api.mzizi.dev"
+    ? HEADERS.filter((h) => h !== "strict-transport-security")
+    : HEADERS;
+
 /**
  * Differences made on purpose. Keyed by `METHOD path` (`*` = any method).
  * `allow` lists the only kinds of difference the entry excuses — `status`,
@@ -766,7 +784,7 @@ await Promise.all(
         kinds.push("location");
         diffs.push(`location ${live.location} ≠ ${local.location}`);
       }
-      for (const h of HEADERS) {
+      for (const h of HEADERS_COMPARED) {
         if ((live.headers[h] ?? null) !== (local.headers[h] ?? null)) {
           kinds.push(`header:${h}`);
           diffs.push(
