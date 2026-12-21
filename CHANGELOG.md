@@ -13,14 +13,28 @@ Fixed or Security, and a breaking change is marked **Breaking**.
 API response, a dependency, a default, the registry pin or a documented fact
 adds an entry under `## [Unreleased]` in the same pull request. The
 
-`changelog / entry required` check fails a pull request that doesn't. One
-exemption: pull requests labelled `no-changelog` (pure CI, lint or typo
-changes), besides those that touch only `.github/`, lockfiles or lint config. When a dated section is cut, the Unreleased entries move under it.
+`changelog / entry required` check fails a pull request that doesn't. It
+passes without an entry for a pull request labelled `no-changelog` (pure CI,
+lint or typo changes), for one authored by `dependabot[bot]`, and for one
+that touches only `.github/`, lockfiles or lint config. When a dated section
+is cut, the Unreleased entries move under it.
 
 To see which registry commit production is serving, read the
 `X-Mzizi-Source` header on any response.
 
 ## [Unreleased]
+
+### Changed — Dependabot pull requests skip the changelog check
+
+A pull request whose author is `dependabot[bot]` passes `changelog / entry required` without a `CHANGELOG.md` entry. Every other author is unchanged. No response changes.
+
+### Security — `ws` held at 8.23.0 or later
+
+`ws` moves off 8.21.0 through an npm override, `"ws@<8.23.0": ">=8.23.0"`. That range is the fix for GHSA-37g9-w4hg-h9qr (high, CVE-2026-140009). `ws` reaches this repository only through `miniflare` and `@vitest/browser`, so it is a dev dependency and nothing a caller of the API receives changes.
+
+### Fixed — production parity ignores the zone HSTS header
+
+`scripts/parity.mjs` no longer compares `Strict-Transport-Security` when the baseline is `api.mzizi.dev`. The mzizi.dev zone HSTS replaces that header with `max-age=15552000`. The Worker still sends `max-age=63072000; includeSubDomains; preload`, which a local Worker-against-Worker run and the API tests check. No response changes.
 
 ### Changed — TypeScript moves to v6 and Dependabot ignores TypeScript 7 (2026-11-28, #178)
 

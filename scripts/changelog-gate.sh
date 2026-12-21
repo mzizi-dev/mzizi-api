@@ -14,21 +14,25 @@
 #
 # A PR passes when any of these holds:
 #   1. It carries the `no-changelog` label (pure CI, lint or typo PRs).
-#   2. It is the registry-pin bot's own PR: branch EXEMPT_BRANCH, opened from
+#   2. Its author is dependabot[bot]. Dependabot opens the pull request and
+#      cannot add an entry; a person who pushes onto that branch is a
+#      different author and is back under the normal rule.
+#   3. It is the registry-pin bot's own PR: branch EXEMPT_BRANCH, opened from
 #      this repository, changing nothing but PIN_FILE. The bot's gate
 #      (scripts/registry-pin-bump.mjs) refuses to merge a bump that touches
 #      any other file, so it cannot add an entry, and its PR body carries the
 #      registry commit list instead. A person who takes a bump over and ports
 #      a handler change is back under the normal rule.
-#   3. Every changed file is exempt: anything under .github/, a lockfile, or
+#   4. Every changed file is exempt: anything under .github/, a lockfile, or
 #      lint/format config.
-#   4. CHANGELOG.md is still present and the diff adds at least one
+#   5. CHANGELOG.md is still present and the diff adds at least one
 #      non-blank line to it.
 #
 # Environment (all optional except CHANGELOG_BASE):
 #   CHANGELOG_BASE      the ref to diff against, e.g. origin/main
 #   CHANGELOG_HEAD      the ref under test (default HEAD)
 #   NO_CHANGELOG_LABEL  "true" when the PR carries the no-changelog label
+#   PR_AUTHOR           the pull request author's login (dependabot[bot] skips)
 #   HEAD_BRANCH         the PR's head branch name
 #   SAME_REPO           "true" when the head branch lives in this repository
 #   EXEMPT_BRANCH       the pin bot's branch (unset: no branch is exempt)
@@ -64,6 +68,10 @@ is_exempt() {
 
 if [ "${NO_CHANGELOG_LABEL:-false}" = "true" ]; then
   pass "the PR carries the no-changelog label"
+fi
+
+if [ "${PR_AUTHOR:-}" = "dependabot[bot]" ]; then
+  pass "the pull request is authored by dependabot[bot]"
 fi
 
 changed=$(git diff --name-only "$base...$head")
