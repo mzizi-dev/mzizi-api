@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — dependency and Actions updates (2026-12-21)
+
+The open Dependabot updates land together. `hono` moves to 4.13.26, `wrangler` to 4.173.1, `vite-plus` to 1.10.0 and `@cloudflare/workers-types` to 5.20261210.1 (all minor or patch). In the workflows, `actions/setup-node` moves from v7.1.0 to v7.2.0 and the `nyuchi/.github` `next-version` action moves to a newer pinned commit. No API response changes. Supersedes #189 and #190.
+
 ### Changed — Dependabot pull requests skip the changelog check
 
 A pull request whose author is `dependabot[bot]` passes `changelog / entry required` without a `CHANGELOG.md` entry. Every other author is unchanged. No response changes.
