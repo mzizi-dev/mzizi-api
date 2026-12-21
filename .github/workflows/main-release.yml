@@ -59,7 +59,7 @@ jobs:
 
       - name: Compute the next version
         id: v
-        uses: nyuchi/.github/.github/actions/next-version@8e826e569813e427db94e1e4c8162f650977a190  # main, 2026-10-19
+        uses: nyuchi/.github/.github/actions/next-version@47bfa5e30d9710db9af02b266b5370c461732a35  # main, 2026-10-19
         with:
           channel: main
           bump: ${{ inputs.bump || '' }}
