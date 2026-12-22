@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — registry pin moves to v4.52.0 (2026-12-22)
+
+`scripts/registry-ref.json` pins mzizi-registry `1091dad` (v4.52.0, mzizi-registry#836; was `5a9c960`). A caller sees: `/v1/brand` and the token routes draw desktop controls at their size roles instead of the hit-region floor (mzizi-registry#829); `BrandMark` and `nyuchi-logo` sources write Nyuchi, Mukoko and Kweli; `/v1/skills` serves `@nyuchi/mzizi-skills` 0.26.0; `/v1/changelog` lists 4.52.0; and the new `docs-shell`, `site-head-meta`, `site-seo`, `reading-time`, `server-problem` and `server-m2m` items are served. Refs mzizi-dev/mzizi-registry#835.
+
 ### Changed — dependency and Actions updates (2026-12-21)
 
 The open Dependabot updates land together. `hono` moves to 4.13.26, `wrangler` to 4.173.1, `vite-plus` to 1.10.0 and `@cloudflare/workers-types` to 5.20261210.1 (all minor or patch). In the workflows, `actions/setup-node` moves from v7.1.0 to v7.2.0 and the `nyuchi/.github` `next-version` action moves to a newer pinned commit. No API response changes. Supersedes #189 and #190.
