@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "1091dad73d2d4a208d9c5770ba868a089860beca",
+  "ref": "e40b31f7f2f606ba24033afe7f57625f959c2d83",
   "pinned": "2026-12-22",
-  "note": "mzizi-registry v4.52.0 (the merge of #836): desktop controls at their size roles (#829), capitalised wordmarks, skills 0.26.0; previous pin was 5a9c960 (#763)."
+  "note": "mzizi-registry v4.53.0 (the merge of #849): Bundu Order spacing, type, widths and shadows, 42px touch controls, Mzizi's own icons (#829, #838, #839), skills 0.27.0; previous pin was 1091dad (#836)."
 }

@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — registry pin moves to v4.53.0 (2026-12-22)
+
+`scripts/registry-ref.json` pins mzizi-registry `e40b31f` (v4.53.0, mzizi-registry#849; was `1091dad`). A caller sees: `/v1/brand` and the token routes follow the Bundu Order (spacing, a 5px smallest radius, page margins of 17, 28, 35 and 42px, heading sizes, content widths and shadows); touch controls are drawn at 42px, fields at 45px, and 49px is for hero buttons and calls to action, with 28, 33, 36, 42 and 49px on a desktop; component sources import Mzizi's own icons, and `mzizi-icons` carries them; `/v1/skills` serves `@nyuchi/mzizi-skills` 0.27.0; and `/v1/changelog` lists 4.53.0. Nothing is removed. Refs mzizi-registry#838.
+
 ### Changed — registry pin moves to v4.52.0 (2026-12-22)
 
 `scripts/registry-ref.json` pins mzizi-registry `1091dad` (v4.52.0, mzizi-registry#836; was `5a9c960`). A caller sees: `/v1/brand` and the token routes draw desktop controls at their size roles instead of the hit-region floor (mzizi-registry#829); `BrandMark` and `nyuchi-logo` sources write Nyuchi, Mukoko and Kweli; `/v1/skills` serves `@nyuchi/mzizi-skills` 0.26.0; `/v1/changelog` lists 4.52.0; and the new `docs-shell`, `site-head-meta`, `site-seo`, `reading-time`, `server-problem` and `server-m2m` items are served. Refs mzizi-dev/mzizi-registry#835.
