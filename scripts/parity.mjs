@@ -141,8 +141,12 @@ const REG_4540_ENTRIES = expectFor(
   "mzizi-registry v4.54.0: component sizes on the Bundu Order, the Switch track, the tree mark, skills 0.29.0 and the 4.54.0 changelog. Production still serves e40b31f.",
   [
     "/api/v1/changelog",
+    "/api/v1/search?q=x",
     "/api/v1/skills",
+    "/api/v1/ui?node=3",
     "/v1/changelog",
+    "/v1/rs/mzizi-bottom-nav",
+    "/v1/rs/mzizi-meta-tile",
     "/v1/skills",
     "/v1/skills/digital-hygiene",
     "/v1/skills/discoverability",
@@ -157,6 +161,7 @@ const REG_4540_ENTRIES = expectFor(
     "/v1/skills/registry-propagation",
     "/v1/skills/ship-release",
     "/v1/skills/summary",
+    "/v1/ui",
     "/v1/ui/app-detail-panel",
     "/v1/ui/app-tier-status",
     "/v1/ui/chart-bar-interactive",
@@ -217,6 +222,10 @@ const REG_4540_ENTRIES = expectFor(
     "/v1/ui/switch",
     "/v1/ui/transaction-receipt",
     "/v1/ui/typography",
+    "/v1/ui?limit=abc",
+    "/v1/ui?node=-1",
+    "/v1/ui?owner=mzizi",
+    "/v1/ui?type=registry%3Aitem",
   ],
 );
 const EXPECTED = {
