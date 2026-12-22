@@ -141,6 +141,12 @@ const expectFor = (why, paths) =>
 const REG_4530_ENTRIES = expectFor(
   "mzizi-registry v4.53.0: Bundu Order spacing, control sizes, Mzizi's own icons, skills 0.27.0 and the 4.53.0 changelog. Production still serves 1091dad.",
   [
+    "/api/v1/architecture",
+    "/api/v1/brand",
+    "/api/v1/changelog",
+    "/api/v1/search?q=x",
+    "/api/v1/skills",
+    "/api/v1/ui?node=3",
     "/v1/ai/instructions/mcp-server",
     "/v1/ai/instructions/nyuchi-mcp-system-prompt",
     "/v1/architecture",
