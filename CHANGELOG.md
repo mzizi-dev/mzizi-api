@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — registry pin moves to v4.55.0 (2026-12-23)
+
+`scripts/registry-ref.json` pins mzizi-registry `4b0ccc9` (v4.55.0, mzizi-registry#864; was `6138005`). A caller sees: the token stylesheets carry the bigger website headings behind `data-mzizi-headings="site"`, `mzizi-icons` and `site-icon` draw 212 glyphs, the listing, place and alert cards have a full outline in place of a side stripe, `/v1/skills` serves `@nyuchi/mzizi-skills` 0.31.0, and `/v1/changelog` lists 4.55.0. Refs mzizi-dev/mzizi-registry#838.
+
 ### Changed — registry pin moves to v4.54.0 (2026-12-22)
 
 `scripts/registry-ref.json` pins mzizi-registry `6138005` (v4.54.0, mzizi-registry#855; was `e40b31f`). A caller sees: the token stylesheets raise Tailwind's numbered steps to the Bundu Order (`gap-4` is 17px), 62 components drop their own off-Order sizes, the default `switch` thumb sits inside its track, `mzizi-mark` is the tree, `/v1/skills` serves `@nyuchi/mzizi-skills` 0.29.0, and `/v1/changelog` lists 4.54.0. Nothing is removed. Refs mzizi-registry#838.
