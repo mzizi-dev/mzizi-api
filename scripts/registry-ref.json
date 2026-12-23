@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "6138005d2e9a20886c0cd00a1223f5eb920ef7eb",
-  "pinned": "2026-12-22",
-  "note": "mzizi-registry v4.54.0 (the merge of #855): Tailwind's steps and component sizes on the Bundu Order, the Switch track and the tree mark (#808, #838), skills 0.29.0; previous pin was e40b31f (#849)."
+  "ref": "4b0ccc9f7c558c8965811f8940fb28cbfd0e766a",
+  "pinned": "2026-12-23",
+  "note": "mzizi-registry v4.55.0 (the merge of #864): bigger headings for websites (#838, #857), 212 icons (#839, #858), cards without a side stripe (#841), skills 0.31.0; previous pin was 6138005 (#855)."
 }
