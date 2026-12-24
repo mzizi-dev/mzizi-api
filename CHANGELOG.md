@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — registry pin moves to v4.62.0 (2026-12-24)
+
+`scripts/registry-ref.json` pins mzizi-registry `4145e8e` (v4.62.0, mzizi-registry#875; was `4b1a25d`). A caller sees: `mzizi-bottom-nav` shows five names in full on a 320 px phone; `mzizi-bottom-nav` and `mzizi-sidebar` no longer stop a page that has no address yet; and `/v1/changelog` lists 4.62.0. Nothing is removed. Refs mzizi-dev/mzizi-registry#866.
+
 ### Changed — registry pin moves to v4.61.0 (2026-12-24)
 
 `scripts/registry-ref.json` pins mzizi-registry `4b1a25d` (v4.61.0, mzizi-registry#874; was `9bed831`). A caller sees: `mzizi-bottom-nav` takes `inFlow` and then stands below the page in place of over it; fixes in `mzizi-header`, `mzizi-sidebar`, `sidebar` and `mzizi-profile-parts`; and `/v1/changelog` lists 4.61.0. An app that shows the profile card takes the new `styles/pattern/mzizi-profile.css` with it. Nothing is removed. Refs mzizi-dev/mzizi-registry#866.

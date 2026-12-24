@@ -133,30 +133,18 @@ const HEADERS_COMPARED =
 // (they are in the pull requests that moved each pin).
 const expectFor = (why, paths) =>
   Object.fromEntries(paths.map((p) => [`GET ${p}`, { allow: ["body"], why }]));
-// Pin ce3f1c1 to 9bed831 (mzizi-registry v4.60.0): 18 icons, two fixes in the identity parts, crates 0.19.0,
-// and 4.60.0 in the changelog. Remove these entries once production serves the pin.
-const REG_4610_ENTRIES = expectFor(
-  "mzizi-registry v4.61.0: inFlow on mzizi-bottom-nav, fixes in mzizi-header, mzizi-sidebar, sidebar and mzizi-profile-parts, and the 4.61.0 changelog. Production still serves 9bed831.",
+// Pin 4b1a25d to 4145e8e (mzizi-registry v4.62.0). Remove these entries once production serves the pin.
+const REG_4620_ENTRIES = expectFor(
+  "mzizi-registry v4.62.0: fixes in mzizi-bottom-nav and mzizi-sidebar, and the 4.62.0 changelog. Production still serves 4b1a25d.",
   [
     "/api/v1/changelog",
-    "/api/v1/search?q=x",
     "/v1/changelog",
-    "/v1/rs/mzizi-bottom-nav",
-    "/v1/search?q=button",
-    "/v1/ui",
     "/v1/ui/mzizi-bottom-nav",
-    "/v1/ui/mzizi-header",
-    "/v1/ui/mzizi-profile-parts",
     "/v1/ui/mzizi-sidebar",
-    "/v1/ui/sidebar",
-    "/v1/ui?limit=abc",
-    "/v1/ui?node=-1",
-    "/v1/ui?owner=nyuchi",
-    "/v1/ui?type=registry%3Aui",
   ],
 );
 const EXPECTED = {
-  ...REG_4610_ENTRIES,
+  ...REG_4620_ENTRIES,
   // A trailing `/*` matches every path under that prefix: one 200 per component
   // that has a Rust build.
   "GET /v1/rs/*": {
