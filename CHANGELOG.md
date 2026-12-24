@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — registry pin moves to v4.58.0 (2026-12-24)
+
+`scripts/registry-ref.json` pins mzizi-registry `32f6cde` (v4.58.0, mzizi-registry#871; was `63ba234`). A caller sees: 705 components, with `mzizi-tv-nav`, `use-remote-navigation` and `mzizi-reading-page` new; `mzizi-profile-card` takes `signIn` and then shows a signed-out person a Sign in button; `mzizi-icons` gains `log-in` and `laptop`; `switch` keeps its shape in an app that gives buttons a minimum height; the crates are 0.18.0; and `/v1/changelog` lists 4.58.0. An app that installs the TV menu or the reading page also loads its stylesheet from `styles/pattern/`. Nothing is removed. Refs mzizi-dev/mzizi-registry#866.
+
 ### Changed — registry pin moves to v4.57.0 (2026-12-24)
 
 `scripts/registry-ref.json` pins mzizi-registry `63ba234` (v4.57.0, mzizi-registry#870; was `91c7328`). A caller sees: `/v1/architecture` lists five rungs, with N13 identity new, and `/v1/architecture/nodes/13` answers 200 where it was 404; the nine profile and settings screens carry the category `identity` and node 13, with the same names and install addresses; 702 components, with `mzizi-identity` (the sharing, name and grouping rules) new; the activity picker groups by chosen interest and both pickers can show a sign-in line; the header, bottom menu, sidebar, user menu and settings rows draw a visible focus ring again; `mzizi-icons` gains `video-off`; and `/v1/changelog` lists 4.57.0. Nothing is removed. Refs mzizi-dev/mzizi-registry#866.

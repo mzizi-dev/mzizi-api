@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "63ba2346300cb89826822cf688268a68e4771a18",
+  "ref": "32f6cdefb5593e8441a195326d124f53315257a8",
   "pinned": "2026-12-24",
-  "note": "mzizi-registry v4.57.0 (the merge of #870): identity as node N13, the shared Interests and Activities, a visible focus ring, and the video-off icon; previous pin was 91c7328 (#869)"
+  "note": "mzizi-registry v4.58.0 (the merge of #871): the TV menu, the arrow keys for a remote, one reading page, a signed-out profile card, and the log-in and laptop icons; previous pin was 63ba234 (#870)"
 }
