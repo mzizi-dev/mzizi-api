@@ -453,7 +453,7 @@ describe("file-backed routes", () => {
 });
 
 describe("architecture and content", () => {
-  it("serves the helix: 8 nodes, 4 rungs, 6 strands", async () => {
+  it("serves the helix: 8 nodes, 5 rungs, 6 strands", async () => {
     const body = (await (await get("/v1/architecture")).json()) as {
       meta: { node_count: number; rung_count: number; strand_count: number };
     };
@@ -461,7 +461,7 @@ describe("architecture and content", () => {
       body.meta.node_count,
       body.meta.rung_count,
       body.meta.strand_count,
-    ]).toEqual([8, 4, 6]);
+    ]).toEqual([8, 5, 6]);
   });
 
   it("validates node numbers", async () => {

@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "91c7328c8aa38b26dee274363b9e4f2cc0a22773",
+  "ref": "63ba2346300cb89826822cf688268a68e4771a18",
   "pinned": "2026-12-24",
-  "note": "mzizi-registry v4.56.0 (the merge of #869): one header, floating menu and sidebar, three Profile and Settings components, and Bundu Family as a brand; previous pin was 4b0ccc9 (#864)"
+  "note": "mzizi-registry v4.57.0 (the merge of #870): identity as node N13, the shared Interests and Activities, a visible focus ring, and the video-off icon; previous pin was 91c7328 (#869)"
 }
