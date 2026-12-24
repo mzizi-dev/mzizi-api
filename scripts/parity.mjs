@@ -135,20 +135,28 @@ const expectFor = (why, paths) =>
   Object.fromEntries(paths.map((p) => [`GET ${p}`, { allow: ["body"], why }]));
 // Pin ce3f1c1 to 9bed831 (mzizi-registry v4.60.0): 18 icons, two fixes in the identity parts, crates 0.19.0,
 // and 4.60.0 in the changelog. Remove these entries once production serves the pin.
-const REG_4600_ENTRIES = expectFor(
-  "mzizi-registry v4.60.0: 18 icons for events and places, fixes in mzizi-profile-card and mzizi-profile-parts, crates 0.19.0 and the 4.60.0 changelog. Production still serves ce3f1c1.",
+const REG_4610_ENTRIES = expectFor(
+  "mzizi-registry v4.61.0: inFlow on mzizi-bottom-nav, fixes in mzizi-header, mzizi-sidebar, sidebar and mzizi-profile-parts, and the 4.61.0 changelog. Production still serves 9bed831.",
   [
     "/api/v1/changelog",
+    "/api/v1/search?q=x",
     "/v1/changelog",
-    "/v1/rs/site-icons",
-    "/v1/ui/mzizi-icons",
-    "/v1/ui/mzizi-profile-card",
+    "/v1/rs/mzizi-bottom-nav",
+    "/v1/search?q=button",
+    "/v1/ui",
+    "/v1/ui/mzizi-bottom-nav",
+    "/v1/ui/mzizi-header",
     "/v1/ui/mzizi-profile-parts",
-    "/v1/ui/site-icons",
+    "/v1/ui/mzizi-sidebar",
+    "/v1/ui/sidebar",
+    "/v1/ui?limit=abc",
+    "/v1/ui?node=-1",
+    "/v1/ui?owner=nyuchi",
+    "/v1/ui?type=registry%3Aui",
   ],
 );
 const EXPECTED = {
-  ...REG_4600_ENTRIES,
+  ...REG_4610_ENTRIES,
   // A trailing `/*` matches every path under that prefix: one 200 per component
   // that has a Rust build.
   "GET /v1/rs/*": {
