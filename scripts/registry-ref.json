@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "ce3f1c13a61b00a0adbe703144347281cb7decff",
+  "ref": "9bed831a8879ff79f02bc6401117acf64872cc08",
   "pinned": "2026-12-24",
-  "note": "mzizi-registry v4.59.0 (the merge of #872): Settings for TVs, a short name beside the mark, the same buttons in the interest and activity tabs, and fixes from the first apps; previous pin was 32f6cde (#871)"
+  "note": "mzizi-registry v4.60.0 (the merge of #873): 18 icons for events and places, two fixes in the identity parts, crates 0.19.0; previous pin was ce3f1c1 (#872)"
 }
