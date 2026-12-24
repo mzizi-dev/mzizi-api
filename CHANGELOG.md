@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — registry pin moves to v4.56.0 (2026-12-24)
+
+`scripts/registry-ref.json` pins mzizi-registry `91c7328` (v4.56.0, mzizi-registry#869; was `4b0ccc9`). A caller sees: 701 components, with `mzizi-profile-card`, `mzizi-profile-tabs` and `mzizi-profile-parts` new; `/v1/brand` lists Bundu Family (baobab, the wild dog mark) and its assets go from 6 to 10; the header, the floating bottom menu, the sidebar and the settings rows are the new ones; `mzizi-icons` gains `briefcase`; and `/v1/changelog` lists 4.56.0. An app that installs the profile components also loads `styles/pattern/mzizi-profile.css` from the registry. Nothing is removed. Refs mzizi-dev/mzizi-registry#866.
+
 ### Changed — Cloudflare logs, traces and issues are on (2026-12-24)
 
 - The Workers' logs, traces and issues are on. A trace covers one request in
