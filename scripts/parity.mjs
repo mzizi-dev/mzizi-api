@@ -129,44 +129,36 @@ const HEADERS_COMPARED =
 // 404-message entry (`GET /v1/rs/*`) were pruned once production served them
 // (they are in #100 and #76). A trailing `/*` key still matches every path
 // under that prefix.
-// Production serves registry 63ba234 (v4.57.0), so the entries that bridged earlier pins were pruned
+// Production serves registry 32f6cde (v4.58.0), so the entries that bridged earlier pins were pruned
 // (they are in the pull requests that moved each pin).
 const expectFor = (why, paths) =>
   Object.fromEntries(paths.map((p) => [`GET ${p}`, { allow: ["body"], why }]));
-// Pin 63ba234 to 32f6cde (mzizi-registry v4.58.0): mzizi-tv-nav, use-remote-navigation, mzizi-reading-page,
-// the signed-out profile card, the log-in and laptop icons, a switch that keeps its shape, crates 0.18.0,
-// and 4.58.0 in the changelog. Remove these entries once production serves the pin.
-const REG_4580_ENTRIES = expectFor(
-  "mzizi-registry v4.58.0: mzizi-tv-nav, use-remote-navigation, mzizi-reading-page, the signed-out profile card, the log-in and laptop icons, the switch fix, crates 0.18.0 and the 4.58.0 changelog. Production still serves 63ba234.",
+// Pin 32f6cde to ce3f1c1 (mzizi-registry v4.59.0): mzizi-tv-settings, shortName on the header and sidebar,
+// fixes in the identity parts, and 4.59.0 in the changelog. Remove these entries once production serves the pin.
+const REG_4590_ENTRIES = expectFor(
+  "mzizi-registry v4.59.0: mzizi-tv-settings, shortName on mzizi-header and mzizi-sidebar, fixes in the identity parts, the sidebar, the bottom menu and the remote, and the 4.59.0 changelog. Production still serves 32f6cde.",
   [
     "/api/v1",
     "/api/v1/architecture",
     "/api/v1/changelog",
-    "/api/v1/search?layer=2",
-    "/api/v1/search?q=x",
     "/api/v1/stats",
     "/api/v1/ui?node=3",
     "/v1",
     "/v1/architecture",
-    "/v1/architecture/nodes/2",
-    "/v1/architecture/nodes/6",
-    "/v1/architecture/nodes/7",
+    "/v1/architecture/nodes/13",
     "/v1/changelog",
-    "/v1/rs/site-icons",
-    "/v1/search?category=primitives",
-    "/v1/search?layer=2",
-    "/v1/search?layer=3&node=2",
-    "/v1/search?node=2",
     "/v1/stats",
     "/v1/stats?days=500",
     "/v1/stats?days=7",
     "/v1/stats?days=abc",
     "/v1/ui",
-    "/v1/ui/mzizi-icons",
-    "/v1/ui/mzizi-profile-card",
+    "/v1/ui/mzizi-bottom-nav",
+    "/v1/ui/mzizi-header",
     "/v1/ui/mzizi-profile-parts",
-    "/v1/ui/site-icons",
-    "/v1/ui/switch",
+    "/v1/ui/mzizi-profile-tabs",
+    "/v1/ui/mzizi-sidebar",
+    "/v1/ui/sidebar",
+    "/v1/ui/use-remote-navigation",
     "/v1/ui?collection=components",
     "/v1/ui?collection=documentation",
     "/v1/ui?collection=primitives",
@@ -190,7 +182,7 @@ const REG_4580_ENTRIES = expectFor(
   ],
 );
 const EXPECTED = {
-  ...REG_4580_ENTRIES,
+  ...REG_4590_ENTRIES,
   // A trailing `/*` matches every path under that prefix: one 200 per component
   // that has a Rust build.
   "GET /v1/rs/*": {
