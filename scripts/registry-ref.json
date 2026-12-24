@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "4b1a25d6ad9def86f820022443aff5f898819093",
+  "ref": "4145e8e4528fa7469426891a293692c49c54c27f",
   "pinned": "2026-12-24",
-  "note": "mzizi-registry v4.61.0 (the merge of #874): mzizi-bottom-nav takes inFlow, fixes in the header, the sidebar and the identity parts; previous pin was 9bed831 (#873)"
+  "note": "mzizi-registry v4.62.0 (the merge of #875): fixes in mzizi-bottom-nav and mzizi-sidebar; previous pin was 4b1a25d (#874)"
 }
