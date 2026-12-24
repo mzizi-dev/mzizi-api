@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "32f6cdefb5593e8441a195326d124f53315257a8",
+  "ref": "ce3f1c13a61b00a0adbe703144347281cb7decff",
   "pinned": "2026-12-24",
-  "note": "mzizi-registry v4.58.0 (the merge of #871): the TV menu, the arrow keys for a remote, one reading page, a signed-out profile card, and the log-in and laptop icons; previous pin was 63ba234 (#870)"
+  "note": "mzizi-registry v4.59.0 (the merge of #872): Settings for TVs, a short name beside the mark, the same buttons in the interest and activity tabs, and fixes from the first apps; previous pin was 32f6cde (#871)"
 }
