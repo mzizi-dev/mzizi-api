@@ -253,7 +253,7 @@ fn ships_a_brand_marks_images_beside_it_base64() {
         .iter()
         .filter(|f| f["type"] == "registry:asset")
         .collect();
-    assert_eq!(assets.len(), 6);
+    assert_eq!(assets.len(), 10);
     assert!(assets.iter().all(|a| a["encoding"] == "base64"));
 }
 

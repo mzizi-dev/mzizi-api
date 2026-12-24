@@ -202,8 +202,9 @@ describe("/v1/astro (mzizi-registry#397)", () => {
     ).json()) as AstroItem;
     const assets = body.files.filter((f) => f.type === "registry:asset");
     // Nyuchi's pair, since mzizi-registry#459 Mukoko's, and since registry
-    // v4.12.0 Kweli's (light and dark each).
-    expect(assets.length).toBe(6);
+    // v4.12.0 Kweli's (light and dark each), and since v4.56.0 Bundu's and
+    // Bundu Family's.
+    expect(assets.length).toBe(10);
     for (const a of assets) expect(a.encoding).toBe("base64");
   });
 

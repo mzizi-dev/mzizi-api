@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "4b0ccc9f7c558c8965811f8940fb28cbfd0e766a",
-  "pinned": "2026-12-23",
-  "note": "mzizi-registry v4.55.0 (the merge of #864): bigger headings for websites (#838, #857), 212 icons (#839, #858), cards without a side stripe (#841), skills 0.31.0; previous pin was 6138005 (#855)."
+  "ref": "91c7328c8aa38b26dee274363b9e4f2cc0a22773",
+  "pinned": "2026-12-24",
+  "note": "mzizi-registry v4.56.0 (the merge of #869): one header, floating menu and sidebar, three Profile and Settings components, and Bundu Family as a brand; previous pin was 4b0ccc9 (#864)"
 }
