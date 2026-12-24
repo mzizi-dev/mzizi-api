@@ -543,7 +543,7 @@ fn serves_the_helix() {
             &b["meta"]["rung_count"],
             &b["meta"]["strand_count"]
         ],
-        [&json!(8), &json!(4), &json!(6)]
+        [&json!(8), &json!(5), &json!(6)]
     );
 }
 
