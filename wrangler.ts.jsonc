@@ -37,5 +37,12 @@
   "routes": [{ "pattern": "api.mzizi.dev", "custom_domain": true }],
   "workers_dev": true,
 
-  "observability": { "enabled": true, "head_sampling_rate": 1 },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    // Addresses can carry sign-in codes, so records keep none of their query.
+    "redact_query_string": true,
+    "traces": { "enabled": true, "head_sampling_rate": 0.1 },
+    "issues": { "enabled": true },
+  },
 }
