@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — registry pin moves to v4.65.0 (2026-12-25)
+
+`scripts/registry-ref.json` pins mzizi-registry `a4cc8f8` (v4.65.0, mzizi-registry#891; was `4145e8e`, v4.62.0). A caller sees: 710 components, with `app-account-panel`, `app-tab-nav`, `mzizi-settings-group` and `mzizi-settings-row` new; `mzizi-bottom-nav` with four places in its pill and a fifth beside it, and its Rust build with icons; Astro builds of `mzizi-header`, `mzizi-bottom-nav`, `mzizi-update-prompt` and the profile card, tabs and page; the `app-*` buttons and fields as pills; the crates are 0.20.0; `/v1/skills` serves 0.32.0; and `/v1/changelog` lists 4.63.0 to 4.65.0. Nothing is removed. **Breaking for a Rust app** that builds a `BottomNavItem`: it has two more fields, so end it in `..BottomNavItem::default()`. Refs mzizi-dev/mzizi-registry#866.
+
 ### Changed — registry pin moves to v4.62.0 (2026-12-24)
 
 `scripts/registry-ref.json` pins mzizi-registry `4145e8e` (v4.62.0, mzizi-registry#875; was `4b1a25d`). A caller sees: `mzizi-bottom-nav` shows five names in full on a 320 px phone; `mzizi-bottom-nav` and `mzizi-sidebar` no longer stop a page that has no address yet; and `/v1/changelog` lists 4.62.0. Nothing is removed. Refs mzizi-dev/mzizi-registry#866.
