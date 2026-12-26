@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — registry pin moves to v4.69.0 (2026-12-26)
+
+`scripts/registry-ref.json` pins mzizi-registry `0b83772` (v4.69.0, mzizi-registry#900; was `2e7ba20`, v4.68.0). A caller sees: 711 components, with `card-deck` new; `discover-card` takes a photo's credit, facts with an icon and `mediaPosition`, so it can be a city's or a place's card; `markdown-parse` and `markdown-renderer` read strikethrough and bare web addresses; and `/v1/changelog` lists 4.69.0.
+
 ### Changed — registry pin moves to v4.68.0 (2026-12-26)
 
 `scripts/registry-ref.json` pins mzizi-registry `2e7ba20` (v4.68.0, mzizi-registry#896; was `c929ad3`, v4.67.0). A caller sees: `/v1/changelog` lists 4.68.0, which gives the Profile and Settings pages and the update prompt the room the Bundu floor asks for. No component, count or skill changes.

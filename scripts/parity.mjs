@@ -129,17 +129,63 @@ const HEADERS_COMPARED =
 // 404-message entry (`GET /v1/rs/*`) were pruned once production served them
 // (they are in #100 and #76). A trailing `/*` key still matches every path
 // under that prefix.
-// Production serves registry c929ad3 (v4.67.0), so the entries that bridged earlier pins were pruned
+// Production serves registry 2e7ba20 (v4.68.0), so the entries that bridged earlier pins were pruned
 // (they are in the pull requests that moved each pin).
 const expectFor = (why, paths) =>
   Object.fromEntries(paths.map((p) => [`GET ${p}`, { allow: ["body"], why }]));
-// Pin c929ad3 to 2e7ba20 (mzizi-registry v4.68.0). Remove these entries once production serves the pin.
-const REG_4680_ENTRIES = expectFor(
-  "mzizi-registry v4.68.0: the 4.68.0 changelog. Production still serves c929ad3.",
-  ["/api/v1/changelog", "/v1/changelog"],
+// Pin 2e7ba20 to 0b83772 (mzizi-registry v4.69.0). Remove these entries once production serves the pin.
+const REG_4690_ENTRIES = expectFor(
+  "mzizi-registry v4.69.0: card-deck is new (711 components, 415 in N2), discover-card is a place card too, markdown-parse and markdown-renderer read strikethrough and bare links, and the 4.69.0 changelog. Production still serves 2e7ba20.",
+  [
+    "/api/v1",
+    "/api/v1/architecture",
+    "/api/v1/changelog",
+    "/api/v1/search?layer=2",
+    "/api/v1/stats",
+    "/api/v1/ui?node=3",
+    "/v1",
+    "/v1/architecture",
+    "/v1/architecture/nodes/2",
+    "/v1/changelog",
+    "/v1/rs/markdown-renderer",
+    "/v1/search?category=primitives",
+    "/v1/search?layer=2",
+    "/v1/search?layer=3&node=2",
+    "/v1/search?node=2",
+    "/v1/search?q=button",
+    "/v1/search?q=button&node=2&category=primitives",
+    "/v1/stats",
+    "/v1/stats?days=500",
+    "/v1/stats?days=7",
+    "/v1/stats?days=abc",
+    "/v1/ui",
+    "/v1/ui/discover-card",
+    "/v1/ui/markdown-parse",
+    "/v1/ui/markdown-renderer",
+    "/v1/ui?collection=components",
+    "/v1/ui?collection=documentation",
+    "/v1/ui?collection=primitives",
+    "/v1/ui?limit=0",
+    "/v1/ui?limit=abc",
+    "/v1/ui?node=-1",
+    "/v1/ui?node=2",
+    "/v1/ui?node=2&limit=5&offset=3",
+    "/v1/ui?node=999",
+    "/v1/ui?offset=570",
+    "/v1/ui?owner=framework",
+    "/v1/ui?owner=mzizi",
+    "/v1/ui?owner=nyuchi",
+    "/v1/ui?type=registry%3Abase",
+    "/v1/ui?type=registry%3Ablock",
+    "/v1/ui?type=registry%3Ahook",
+    "/v1/ui?type=registry%3Aitem",
+    "/v1/ui?type=registry%3Alib",
+    "/v1/ui?type=registry%3Atheme",
+    "/v1/ui?type=registry%3Aui",
+  ],
 );
 const EXPECTED = {
-  ...REG_4680_ENTRIES,
+  ...REG_4690_ENTRIES,
   // A trailing `/*` matches every path under that prefix: one 200 per component
   // that has a Rust build.
   "GET /v1/rs/*": {

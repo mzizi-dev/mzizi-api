@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "2e7ba20f765ccf5ab8524c45b6acd8ab1fe78827",
+  "ref": "0b83772dbf59f8b0ed664e9d5718c36949705d65",
   "pinned": "2026-12-26",
-  "note": "mzizi-registry v4.68.0 (the merge of #896): the profile, settings and update prompt styles keep the spacing floor; previous pin was c929ad3 (#895, v4.67.0)"
+  "note": "mzizi-registry v4.69.0 (the merge of #900): the Discover card as a place card, card-deck, and strikethrough and bare links in Markdown; previous pin was 2e7ba20 (#896, v4.68.0)"
 }
