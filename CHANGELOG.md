@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — registry pin moves to v4.68.0 (2026-12-26)
+
+`scripts/registry-ref.json` pins mzizi-registry `2e7ba20` (v4.68.0, mzizi-registry#896; was `c929ad3`, v4.67.0). A caller sees: `/v1/changelog` lists 4.68.0, which gives the Profile and Settings pages and the update prompt the room the Bundu floor asks for. No component, count or skill changes.
+
 ### Changed — registry pin moves to v4.67.0 (2026-12-26)
 
 `scripts/registry-ref.json` pins mzizi-registry `c929ad3` (v4.67.0, mzizi-registry#895; was `a4cc8f8`, v4.65.0). A caller sees: `/v1/skills` serves `@nyuchi/mzizi-skills` 0.33.0, from 0.32.0; `mzizi-bottom-nav`'s Astro build takes each item's own `current`, and its React build shows the round button's disc on the current page; `/v1/changelog` lists 4.66.0 and 4.67.0. The counts do not change, and no component is removed.

@@ -129,36 +129,17 @@ const HEADERS_COMPARED =
 // 404-message entry (`GET /v1/rs/*`) were pruned once production served them
 // (they are in #100 and #76). A trailing `/*` key still matches every path
 // under that prefix.
-// Production serves registry a4cc8f8 (v4.65.0), so the entries that bridged earlier pins were pruned
+// Production serves registry c929ad3 (v4.67.0), so the entries that bridged earlier pins were pruned
 // (they are in the pull requests that moved each pin).
 const expectFor = (why, paths) =>
   Object.fromEntries(paths.map((p) => [`GET ${p}`, { allow: ["body"], why }]));
-// Pin a4cc8f8 to c929ad3 (mzizi-registry v4.67.0). Remove these entries once production serves the pin.
-const REG_4670_ENTRIES = expectFor(
-  "mzizi-registry v4.67.0: mzizi-bottom-nav takes each item's own current, skills 0.33.0, and the 4.66.0 and 4.67.0 changelog. Production still serves a4cc8f8.",
-  [
-    "/api/v1/changelog",
-    "/api/v1/skills",
-    "/v1/changelog",
-    "/v1/skills",
-    "/v1/skills/digital-hygiene",
-    "/v1/skills/discoverability",
-    "/v1/skills/mukoko-design",
-    "/v1/skills/mzizi-architecture",
-    "/v1/skills/mzizi-backend",
-    "/v1/skills/mzizi-design",
-    "/v1/skills/mzizi-language",
-    "/v1/skills/mzizi-roots",
-    "/v1/skills/pr-gates",
-    "/v1/skills/progress-report",
-    "/v1/skills/registry-propagation",
-    "/v1/skills/ship-release",
-    "/v1/skills/summary",
-    "/v1/ui/mzizi-bottom-nav",
-  ],
+// Pin c929ad3 to 2e7ba20 (mzizi-registry v4.68.0). Remove these entries once production serves the pin.
+const REG_4680_ENTRIES = expectFor(
+  "mzizi-registry v4.68.0: the 4.68.0 changelog. Production still serves c929ad3.",
+  ["/api/v1/changelog", "/v1/changelog"],
 );
 const EXPECTED = {
-  ...REG_4670_ENTRIES,
+  ...REG_4680_ENTRIES,
   // A trailing `/*` matches every path under that prefix: one 200 per component
   // that has a Rust build.
   "GET /v1/rs/*": {
