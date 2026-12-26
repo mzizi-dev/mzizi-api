@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — registry pin moves to v4.67.0 (2026-12-26)
+
+`scripts/registry-ref.json` pins mzizi-registry `c929ad3` (v4.67.0, mzizi-registry#895; was `a4cc8f8`, v4.65.0). A caller sees: `/v1/skills` serves `@nyuchi/mzizi-skills` 0.33.0, from 0.32.0; `mzizi-bottom-nav`'s Astro build takes each item's own `current`, and its React build shows the round button's disc on the current page; `/v1/changelog` lists 4.66.0 and 4.67.0. The counts do not change, and no component is removed.
+
 ### Changed — registry pin moves to v4.65.0 (2026-12-25)
 
 `scripts/registry-ref.json` pins mzizi-registry `a4cc8f8` (v4.65.0, mzizi-registry#891; was `4145e8e`, v4.62.0). A caller sees: 710 components, with `app-account-panel`, `app-tab-nav`, `mzizi-settings-group` and `mzizi-settings-row` new; `mzizi-bottom-nav` with four places in its pill and a fifth beside it, and its Rust build with icons; Astro builds of `mzizi-header`, `mzizi-bottom-nav`, `mzizi-update-prompt` and the profile card, tabs and page; the `app-*` buttons and fields as pills; the crates are 0.20.0; `/v1/skills` serves 0.32.0; and `/v1/changelog` lists 4.63.0 to 4.65.0. Nothing is removed. **Breaking for a Rust app** that builds a `BottomNavItem`: it has two more fields, so end it in `..BottomNavItem::default()`. Refs mzizi-dev/mzizi-registry#866.
