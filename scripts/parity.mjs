@@ -129,22 +129,80 @@ const HEADERS_COMPARED =
 // 404-message entry (`GET /v1/rs/*`) were pruned once production served them
 // (they are in #100 and #76). A trailing `/*` key still matches every path
 // under that prefix.
-// Production serves registry ce3f1c1 (v4.59.0), so the entries that bridged earlier pins were pruned
+// Production serves registry 4145e8e (v4.62.0), so the entries that bridged earlier pins were pruned
 // (they are in the pull requests that moved each pin).
 const expectFor = (why, paths) =>
   Object.fromEntries(paths.map((p) => [`GET ${p}`, { allow: ["body"], why }]));
-// Pin 4b1a25d to 4145e8e (mzizi-registry v4.62.0). Remove these entries once production serves the pin.
-const REG_4620_ENTRIES = expectFor(
-  "mzizi-registry v4.62.0: fixes in mzizi-bottom-nav and mzizi-sidebar, and the 4.62.0 changelog. Production still serves 4b1a25d.",
+// Pin 4145e8e to a4cc8f8 (mzizi-registry v4.65.0). Remove these entries once production serves the pin.
+const REG_4650_ENTRIES = expectFor(
+  "mzizi-registry v4.65.0: the new phone menu, Astro builds of the shared shell, four new components (710), the crates at 0.20.0, skills 0.32.0 and the 4.63.0 to 4.65.0 changelog. Production still serves 4145e8e.",
   [
+    "/api/v1",
+    "/api/v1/architecture",
     "/api/v1/changelog",
+    "/api/v1/search?q=x",
+    "/api/v1/skills",
+    "/api/v1/stats",
+    "/api/v1/ui?node=3",
+    "/v1",
+    "/v1/architecture",
+    "/v1/architecture/nodes/13",
+    "/v1/architecture/nodes/7",
     "/v1/changelog",
+    "/v1/rs/mzizi-bottom-nav",
+    "/v1/search?q=button",
+    "/v1/skills",
+    "/v1/skills/digital-hygiene",
+    "/v1/skills/discoverability",
+    "/v1/skills/mukoko-design",
+    "/v1/skills/mzizi-architecture",
+    "/v1/skills/mzizi-backend",
+    "/v1/skills/mzizi-design",
+    "/v1/skills/mzizi-language",
+    "/v1/skills/mzizi-roots",
+    "/v1/skills/pr-gates",
+    "/v1/skills/progress-report",
+    "/v1/skills/registry-propagation",
+    "/v1/skills/ship-release",
+    "/v1/skills/summary",
+    "/v1/stats",
+    "/v1/stats?days=500",
+    "/v1/stats?days=7",
+    "/v1/stats?days=abc",
+    "/v1/ui",
+    "/v1/ui/app-nav",
+    "/v1/ui/app-quick-search",
+    "/v1/ui/app-shell",
     "/v1/ui/mzizi-bottom-nav",
-    "/v1/ui/mzizi-sidebar",
+    "/v1/ui/mzizi-header",
+    "/v1/ui/mzizi-identity",
+    "/v1/ui/mzizi-profile-card",
+    "/v1/ui/mzizi-update-prompt",
+    "/v1/ui/ui-variants",
+    "/v1/ui?collection=components",
+    "/v1/ui?collection=documentation",
+    "/v1/ui?collection=primitives",
+    "/v1/ui?limit=0",
+    "/v1/ui?limit=abc",
+    "/v1/ui?node=-1",
+    "/v1/ui?node=2",
+    "/v1/ui?node=2&limit=5&offset=3",
+    "/v1/ui?node=999",
+    "/v1/ui?offset=570",
+    "/v1/ui?owner=framework",
+    "/v1/ui?owner=mzizi",
+    "/v1/ui?owner=nyuchi",
+    "/v1/ui?type=registry%3Abase",
+    "/v1/ui?type=registry%3Ablock",
+    "/v1/ui?type=registry%3Ahook",
+    "/v1/ui?type=registry%3Aitem",
+    "/v1/ui?type=registry%3Alib",
+    "/v1/ui?type=registry%3Atheme",
+    "/v1/ui?type=registry%3Aui",
   ],
 );
 const EXPECTED = {
-  ...REG_4620_ENTRIES,
+  ...REG_4650_ENTRIES,
   // A trailing `/*` matches every path under that prefix: one 200 per component
   // that has a Rust build.
   "GET /v1/rs/*": {

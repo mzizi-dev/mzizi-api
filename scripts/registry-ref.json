@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "4145e8e4528fa7469426891a293692c49c54c27f",
-  "pinned": "2026-12-24",
-  "note": "mzizi-registry v4.62.0 (the merge of #875): fixes in mzizi-bottom-nav and mzizi-sidebar; previous pin was 4b1a25d (#874)"
+  "ref": "a4cc8f89794fc7923f5bee5bfdedb35659237f27",
+  "pinned": "2026-12-25",
+  "note": "mzizi-registry v4.65.0 (the merge of #891): the new phone menu, Astro builds of the shared shell, four new components and crates 0.20.0; previous pin was 4145e8e (#875, v4.62.0)"
 }
