@@ -138,6 +138,7 @@ const REG_4710_ENTRIES = expectFor(
   "mzizi-registry v4.70.0 and v4.71.0: the phone menu, the header, the update prompt, the toasts, discover-card and card-deck, and both changelogs. Production still serves 0b83772.",
   [
     "/api/v1/changelog",
+    "/api/v1/search?q=x",
     "/v1/changelog",
     "/v1/rs/mzizi-bottom-nav",
     "/v1/rs/mzizi-toast-provider",
@@ -151,6 +152,10 @@ const REG_4710_ENTRIES = expectFor(
     "/v1/ui/mzizi-toast-provider",
     "/v1/ui/mzizi-update-prompt",
     "/v1/ui/social-feed-page",
+    "/v1/ui?limit=abc",
+    "/v1/ui?node=-1",
+    "/v1/ui?owner=nyuchi",
+    "/v1/ui?type=registry%3Aui",
   ],
 );
 const EXPECTED = {
