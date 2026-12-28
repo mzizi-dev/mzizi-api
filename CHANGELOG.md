@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — registry pin moves to v4.72.0 (2026-12-28)
+
+`scripts/registry-ref.json` pins mzizi-registry `d40183f` (v4.72.0, mzizi-registry#923; was `6d8d4c1`, v4.71.0). A caller sees: twelve more icons in `site-icons` and `mzizi-icons`; `mzizi-footer` as the one footer of every Mukoko app, with the list of apps that `app-switcher` shows; `mzizi-update-prompt` naming the running and the ready release; `mzizi-registration-card` and `mzizi-rsvp-button` with prices in the event's own currency; and `/v1/changelog` lists 4.72.0. Still 711 components. **Breaking:** `MziziFooter` requires `appName` and loses `companyName`, `showMineralStrip` and its built-in link columns.
+
 ### Changed — registry pin moves to v4.71.0 (2026-12-27)
 
 `scripts/registry-ref.json` pins mzizi-registry `6d8d4c1` (v4.71.0, mzizi-registry#908; was `0b83772`, v4.69.0), so it brings v4.70.0 too. A caller sees: `discover-card` puts its facts beside a square picture; on a phone, `card-deck` has its two buttons on the picture and a swipe can start on one; `mzizi-bottom-nav` holds up to five places in its pill, and one with `aside` stands outside it; `mzizi-header` draws plain icons on one capsule and takes a product's own mark; and `/v1/changelog` lists 4.70.0 and 4.71.0. Still 711 components. **Breaking (Rust):** `BottomNavItem` gains `aside`, so an item that lists every field must end in `..BottomNavItem::default()`.

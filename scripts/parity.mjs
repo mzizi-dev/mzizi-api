@@ -129,29 +129,31 @@ const HEADERS_COMPARED =
 // 404-message entry (`GET /v1/rs/*`) were pruned once production served them
 // (they are in #100 and #76). A trailing `/*` key still matches every path
 // under that prefix.
-// Production serves registry 0b83772 (v4.69.0), so the entries that bridged earlier pins were pruned
+// Production serves registry 6d8d4c1 (v4.71.0), so the entries that bridged earlier pins were pruned
 // (they are in the pull requests that moved each pin).
 const expectFor = (why, paths) =>
   Object.fromEntries(paths.map((p) => [`GET ${p}`, { allow: ["body"], why }]));
-// Pin 0b83772 to 6d8d4c1 (mzizi-registry v4.71.0). Remove these entries once production serves the pin.
-const REG_4710_ENTRIES = expectFor(
-  "mzizi-registry v4.70.0 and v4.71.0: the phone menu, the header, the update prompt, the toasts, discover-card and card-deck, and both changelogs. Production still serves 0b83772.",
+// Pin 6d8d4c1 to d40183f (mzizi-registry v4.72.0). Remove these entries once production serves the pin.
+const REG_4720_ENTRIES = expectFor(
+  "mzizi-registry v4.72.0: the twelve chat and workspace icons, the shared footer and app list, the app shell, the update prompt, ticket prices in the event's own currency, and the 4.72.0 changelog. Production still serves 6d8d4c1.",
   [
     "/api/v1/changelog",
     "/api/v1/search?q=x",
+    "/api/v1/ui?node=3",
     "/v1/changelog",
-    "/v1/rs/mzizi-bottom-nav",
-    "/v1/rs/mzizi-toast-provider",
+    "/v1/rs/mzizi-footer",
     "/v1/rs/mzizi-update-prompt",
-    "/v1/search?q=button",
+    "/v1/rs/site-icons",
     "/v1/ui",
-    "/v1/ui/card-deck",
-    "/v1/ui/discover-card",
-    "/v1/ui/mzizi-bottom-nav",
-    "/v1/ui/mzizi-header",
-    "/v1/ui/mzizi-toast-provider",
+    "/v1/ui/app-shell",
+    "/v1/ui/app-switcher",
+    "/v1/ui/money",
+    "/v1/ui/mzizi-footer",
+    "/v1/ui/mzizi-icons",
+    "/v1/ui/mzizi-registration-card",
+    "/v1/ui/mzizi-rsvp-button",
     "/v1/ui/mzizi-update-prompt",
-    "/v1/ui/social-feed-page",
+    "/v1/ui/site-icons",
     "/v1/ui?limit=abc",
     "/v1/ui?node=-1",
     "/v1/ui?owner=nyuchi",
@@ -159,7 +161,7 @@ const REG_4710_ENTRIES = expectFor(
   ],
 );
 const EXPECTED = {
-  ...REG_4710_ENTRIES,
+  ...REG_4720_ENTRIES,
   // A trailing `/*` matches every path under that prefix: one 200 per component
   // that has a Rust build.
   "GET /v1/rs/*": {
