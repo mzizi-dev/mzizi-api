@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "6d8d4c1eaec720af675f00e7f59da9a50ec3eeff",
-  "pinned": "2026-12-27",
-  "note": "mzizi-registry v4.71.0 (the merge of #908): the Discover card's facts beside a square picture, the card deck's buttons on the picture on a phone, and from v4.70.0 five places in the phone menu and the plainer header; previous pin was 0b83772 (#900, v4.69.0)"
+  "ref": "d40183f889d7face4d69d550a2c14e51b385afda",
+  "pinned": "2026-12-28",
+  "note": "mzizi-registry v4.72.0 (the merge of #923): twelve icons for chat and workspace apps, one footer and one app list for every Mukoko app, and ticket prices in the event's own currency; previous pin was 6d8d4c1 (#908, v4.71.0)"
 }
