@@ -44,6 +44,7 @@ import {
   getRemovedTechnologies,
   getUbuntuPillars,
   getUbuntuPrinciples,
+  getEngineeringConstraints,
   getAllAiInstructions,
   getAiInstruction,
   getAiInstructionByTarget,
@@ -542,6 +543,7 @@ async function main() {
       removed: await getRemovedTechnologies(),
       ubuntuPillars: await getUbuntuPillars(),
       ubuntuPrinciples: await getUbuntuPrinciples(),
+      engineeringConstraints: await getEngineeringConstraints(),
       aiInstructions,
     },
     skills: {

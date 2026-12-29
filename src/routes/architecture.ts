@@ -240,6 +240,32 @@ export function registerArchitecture(v1: Hono) {
     ),
   );
 
+  v1.get("/engineering-constraints", () =>
+    json(
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "Engineering Constraints",
+        description:
+          "The seven rules a design is checked against: what each one asks for, the principles behind it, how it is met and how it is checked.",
+        itemListElement: rows("engineeringConstraints").map((r) => ({
+          name: r.name,
+          title: r.title,
+          description: r.description,
+          principles: r.principles,
+          expression: r.expression,
+          check: r.check,
+          source: r.source,
+          version: r.currentVersion,
+          doctrineVersion: r.doctrineVersion,
+          sortOrder: r.sort_order,
+        })),
+      },
+      200,
+      CORS_CACHE,
+    ),
+  );
+
   // ── Retired routes. The helix replaced the old model; these answer 410 with
   // pointers, verbatim from the registry handlers. ─────────────────────────────
   v1.get("/architecture/axes", () =>

@@ -24,6 +24,14 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Added — `GET /v1/engineering-constraints` (2026-12-29)
+
+Refs #161. The seven engineering constraints, in order, from the registry's doctrine: `name`, `title`, `description`, `principles`, `expression` (how it is met), `check` (how it is checked), `source`, `version`, `doctrineVersion` and `sortOrder`. The same shape as `/v1/ubuntu/principles`. `/v1` lists it. The agent server already answers it, as `get_doctrine` with `topic: engineering-constraints`.
+
+### Changed — registry pin moves to v4.83.0 (2026-12-29)
+
+`scripts/registry-ref.json` pins mzizi-registry `35e656d` (v4.83.0, mzizi-registry#941; was `c46bc9f`, v4.82.0). A caller sees `linkAs` in the source of `mzizi-header`, `mzizi-sidebar` and `mzizi-bottom-nav`, `locked` in `mzizi-sidebar`, a corrected `mzizi-message-bubble`, `mzizi-conversation-row` and `mzizi-settings-page`, descriptions of the N5 items that name the crate `mzizi-resilience`, and `/v1/changelog` lists 4.83.0. Still 732 components.
+
 ### Changed — registry pin moves to v4.82.0 (2026-12-29)
 
 `scripts/registry-ref.json` pins mzizi-registry `c46bc9f` (v4.82.0, mzizi-registry#937; was `71c8e52`, v4.81.0). A caller sees one new component, `app-notice` (one thing a person still has to do, at the top of an app), and `/v1/changelog` lists 4.82.0. 732 components (was 731).

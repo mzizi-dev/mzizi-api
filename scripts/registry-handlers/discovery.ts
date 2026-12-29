@@ -1,6 +1,6 @@
 // Ported from mzizi-registry `app/api/v1/route.ts` at 270af9f, the last
 // registry commit with the Next.js app (mzizi-registry#389 removed it),
-// unchanged but for this header and formatting. scripts/extract.ts runs it
+// unchanged but for this header, formatting and `engineeringConstraints` (#161). scripts/extract.ts runs it
 // against the pinned registry's own lib/ readers (`@/` resolves into the
 // checkout, `next/server` is scripts/next-server-stub.mjs) and fails the build
 // if this Worker answers differently. Build-time only: not part of the Worker
@@ -92,6 +92,11 @@ export async function GET() {
             href: "/api/v1/ubuntu/principles",
             description:
               "Five Ubuntu principles — operating rules translating Ubuntu to software.",
+          },
+          engineeringConstraints: {
+            href: "/api/v1/engineering-constraints",
+            description:
+              "Seven engineering constraints — what a design is checked against, in order.",
           },
           mcp: {
             href: "https://mcp.mzizi.dev/mcp",

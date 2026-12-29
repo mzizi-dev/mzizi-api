@@ -170,7 +170,7 @@ row_projection! {
     }
 }
 
-/// `/v1/ubuntu/pillars` and `/v1/ubuntu/principles`.
+/// `/v1/ubuntu/pillars`, `/v1/ubuntu/principles` and `/v1/engineering-constraints`.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct UbuntuList<T> {
@@ -197,5 +197,14 @@ row_projection! {
     pub struct UbuntuPrinciple {
         name: "name", shona: "shona", title: "title", description: "description",
         expression: "expression", source: "source", sort_order: "sortOrder",
+    }
+}
+
+row_projection! {
+    /// An engineering constraint: a rule a design is checked against.
+    pub struct EngineeringConstraint {
+        name: "name", title: "title", description: "description", principles: "principles",
+        expression: "expression", check: "check", source: "source", version: "version",
+        doctrine_version: "doctrineVersion", sort_order: "sortOrder",
     }
 }

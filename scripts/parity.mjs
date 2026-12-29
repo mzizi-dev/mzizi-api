@@ -129,29 +129,49 @@ const HEADERS_COMPARED =
 // 404-message entry (`GET /v1/rs/*`) were pruned once production served them
 // (they are in #100 and #76). A trailing `/*` key still matches every path
 // under that prefix.
-// Production serves registry 71c8e52 (v4.81.0), so the entries that bridged earlier pins were pruned
+// Production serves registry c46bc9f (v4.82.0), so the entries that bridged earlier pins were pruned
 // (they are in the pull requests that moved each pin).
 const expectFor = (why, paths) =>
   Object.fromEntries(paths.map((p) => [`GET ${p}`, { allow: ["body"], why }]));
-// Pin 71c8e52 to the v4.82.0 merge. Remove these entries once production serves the pin.
-const REG_4820_ENTRIES = expectFor(
-  "mzizi-registry v4.82.0: the app-notice row, and the changelog. Production still serves 71c8e52.",
+// Pin c46bc9f to the v4.83.0 merge. Remove these entries once production serves the pin.
+const REG_4830_ENTRIES = expectFor(
+  "mzizi-registry v4.83.0: linkAs and a locked place in the shell, the chat rows, the settings page, the resilience crate's descriptions, the N4 and N5 pages, and the changelog. Production still serves c46bc9f.",
   [
     "/api/v1",
     "/api/v1/architecture",
     "/api/v1/changelog",
+    "/api/v1/search?layer=2",
+    "/api/v1/search?q=x",
     "/api/v1/stats",
     "/api/v1/ui?node=3",
     "/v1",
     "/v1/architecture",
-    "/v1/architecture/nodes/7",
+    "/v1/architecture/nodes/4",
+    "/v1/architecture/nodes/5",
     "/v1/changelog",
+    "/v1/rs/mzizi-seo",
+    "/v1/search?category=primitives",
+    "/v1/search?layer=2",
+    "/v1/search?layer=3&node=2",
+    "/v1/search?node=2",
     "/v1/search?q=button",
     "/v1/stats",
     "/v1/stats?days=500",
     "/v1/stats?days=7",
     "/v1/stats?days=abc",
     "/v1/ui",
+    "/v1/ui/bulkhead",
+    "/v1/ui/circuit-breaker",
+    "/v1/ui/fallback-chain",
+    "/v1/ui/mzizi-bottom-nav",
+    "/v1/ui/mzizi-conversation-row",
+    "/v1/ui/mzizi-header",
+    "/v1/ui/mzizi-message-bubble",
+    "/v1/ui/mzizi-resilience",
+    "/v1/ui/mzizi-settings-page",
+    "/v1/ui/mzizi-sidebar",
+    "/v1/ui/rate-limiter",
+    "/v1/ui/retry",
     "/v1/ui?collection=components",
     "/v1/ui?collection=documentation",
     "/v1/ui?collection=primitives",
@@ -175,7 +195,13 @@ const REG_4820_ENTRIES = expectFor(
   ],
 );
 const EXPECTED = {
-  ...REG_4820_ENTRIES,
+  ...REG_4830_ENTRIES,
+  // A new route: 404 to 200.
+  "GET /v1/engineering-constraints": {
+    allow: ["status", "header:cache-control", "body"],
+    status: 404,
+    why: "The seven engineering constraints get a route (#161).",
+  },
 };
 
 // ── Build the request list ─────────────────────────────────────────────────
@@ -283,6 +309,7 @@ const paths = [
   "/v1/sovereignty",
   "/v1/ubuntu/pillars",
   "/v1/ubuntu/principles",
+  "/v1/engineering-constraints",
   "/v1/docs",
   "/v1/docs/introduction",
   "/v1/samples",

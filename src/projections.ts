@@ -120,6 +120,11 @@ export const discoveryDocument = (componentCount: number) => ({
       description:
         "Five Ubuntu principles — operating rules translating Ubuntu to software.",
     },
+    engineeringConstraints: {
+      href: "/api/v1/engineering-constraints",
+      description:
+        "Seven engineering constraints — what a design is checked against, in order.",
+    },
     mcp: {
       href: "https://mcp.mzizi.dev/mcp",
       description: "Model Context Protocol server — Streamable HTTP transport.",

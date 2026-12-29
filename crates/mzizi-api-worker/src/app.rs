@@ -79,6 +79,7 @@ const V1_GET: &[(&str, Handler)] = &[
     ("/sovereignty", arch::sovereignty),
     ("/ubuntu/pillars", arch::ubuntu_pillars),
     ("/ubuntu/principles", arch::ubuntu_principles),
+    ("/engineering-constraints", arch::engineering_constraints),
     ("/architecture/axes", arch::axes_gone),
     ("/architecture/frontend/axes", arch::frontend_axes_gone),
     ("/architecture/frontend/layers", arch::frontend_layers_gone),

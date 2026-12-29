@@ -157,6 +157,13 @@ pub fn discovery_document(component_count: usize) -> DiscoveryDocument {
             ),
         ),
         (
+            "engineeringConstraints",
+            r(
+                "/api/v1/engineering-constraints",
+                "Seven engineering constraints — what a design is checked against, in order.",
+            ),
+        ),
+        (
             "mcp",
             r(
                 "https://mcp.mzizi.dev/mcp",
