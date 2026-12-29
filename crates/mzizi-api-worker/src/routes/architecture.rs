@@ -3,9 +3,10 @@
 
 use mzizi_api_types::{
     ArchitectureBody, ArchitectureMeta, ArchitecturePrinciple, CloudService, DataLayerBody,
-    DataOwnershipRule, EcosystemBody, ErrorWithMessage, FrameworkDecision, Gone, InvalidParameter,
-    LocalDataTier, ModelMeta, NodeBody, Object, PipelineBody, PipelineStage, RemovedTechnology,
-    SovereigntyAssessment, SovereigntyBody, UbuntuList, UbuntuPillar, UbuntuPrinciple,
+    DataOwnershipRule, EcosystemBody, EngineeringConstraint, ErrorWithMessage, FrameworkDecision,
+    Gone, InvalidParameter, LocalDataTier, ModelMeta, NodeBody, Object, PipelineBody,
+    PipelineStage, RemovedTechnology, SovereigntyAssessment, SovereigntyBody, UbuntuList,
+    UbuntuPillar, UbuntuPrinciple,
 };
 use serde_json::Value;
 
@@ -266,6 +267,29 @@ pub fn ubuntu_principles(_: &Ctx) -> Reply {
                 description: pick(r, "description"),
                 expression: pick(r, "expression"),
                 source: pick(r, "source"),
+                sort_order: pick(r, "sort_order"),
+            })
+            .collect(),
+    );
+    json(&body, 200, CORS_CACHE)
+}
+
+pub fn engineering_constraints(_: &Ctx) -> Reply {
+    let body = item_list(
+        "Engineering Constraints",
+        "The seven rules a design is checked against: what each one asks for, the principles behind it, how it is met and how it is checked.",
+        rows("engineeringConstraints")
+            .iter()
+            .map(|r| EngineeringConstraint {
+                name: pick(r, "name"),
+                title: pick(r, "title"),
+                description: pick(r, "description"),
+                principles: pick(r, "principles"),
+                expression: pick(r, "expression"),
+                check: pick(r, "check"),
+                source: pick(r, "source"),
+                version: pick(r, "currentVersion"),
+                doctrine_version: pick(r, "doctrineVersion"),
                 sort_order: pick(r, "sort_order"),
             })
             .collect(),

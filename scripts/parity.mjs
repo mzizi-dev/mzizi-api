@@ -301,6 +301,7 @@ const paths = [
   "/v1/sovereignty",
   "/v1/ubuntu/pillars",
   "/v1/ubuntu/principles",
+  "/v1/engineering-constraints",
   "/v1/docs",
   "/v1/docs/introduction",
   "/v1/samples",

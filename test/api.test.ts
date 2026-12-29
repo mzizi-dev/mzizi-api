@@ -821,3 +821,25 @@ describe("/v1/skills serves the pinned skills bundle", () => {
     }
   });
 });
+
+describe("engineering constraints", () => {
+  it("serves the seven, in order, each with its check and its versions", async () => {
+    const res = await get("/v1/engineering-constraints");
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as {
+      "@type": string;
+      itemListElement: Array<Record<string, unknown>>;
+    };
+    expect(body["@type"]).toBe("ItemList");
+    expect(body.itemListElement.map((r) => r.sortOrder)).toEqual([
+      1, 2, 3, 4, 5, 6, 7,
+    ]);
+    for (const row of body.itemListElement) {
+      expect(row.title).toBeTruthy();
+      expect(row.check).toBeTruthy();
+      expect(Array.isArray(row.principles)).toBe(true);
+      expect(row.version).toEqual(expect.any(Number));
+      expect(row.doctrineVersion).toMatch(/^\d+\.\d+\.\d+$/);
+    }
+  });
+});

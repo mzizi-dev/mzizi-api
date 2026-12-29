@@ -1132,3 +1132,24 @@ fn slices_the_raw_path_like_hono_get_path() {
     assert_eq!(hono_raw_path("http://h/a#b?c"), "/a");
     assert_eq!(hono_raw_path("http://h"), "");
 }
+
+// ── engineering constraints ────────────────────────────────────────────────
+
+#[test]
+fn serves_the_seven_engineering_constraints_in_order_with_versions() {
+    let res = get("/v1/engineering-constraints");
+    assert_eq!(res.status, 200);
+    assert_eq!(header(&res, "cache-control"), Some(CACHE_1H));
+    let b = body(&res);
+    let rows = b["itemListElement"].as_array().expect("a list");
+    let order: Vec<_> = rows.iter().map(|r| r["sortOrder"].as_i64()).collect();
+    assert_eq!(order, (1..=7).map(Some).collect::<Vec<_>>());
+    for r in rows {
+        assert!(r["title"].is_string() && r["check"].is_string(), "{r}");
+        assert!(r["principles"].is_array(), "{r}");
+        assert!(
+            r["version"].is_u64() && r["doctrineVersion"].is_string(),
+            "{r}"
+        );
+    }
+}
