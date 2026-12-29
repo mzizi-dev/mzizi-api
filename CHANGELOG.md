@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — registry pin moves to v4.80.0 (2026-12-29)
+
+`scripts/registry-ref.json` pins mzizi-registry `60f82eb` (v4.80.0, mzizi-registry#931; was `e1e8317`, v4.79.0). A caller sees two new components, `mzizi-plugin-item` (one plugin with its state in words and one button) and `mzizi-plugin-state`; `markdown-parse` reads a very long line in linear time; and `/v1/changelog` lists 4.80.0. 727 components (was 725).
+
 ### Changed — registry pin moves to v4.79.0 (2026-12-29)
 
 `scripts/registry-ref.json` pins mzizi-registry `e1e8317` (v4.79.0, mzizi-registry#930; was `40e73a1`, v4.73.0). A caller sees thirteen new components, the shared parts of a workspace and a chat (among them the task item and column, side panel, action menu, search field, chat message, message box and pick list) and the sidebar with counts and locked places; project icons in `site-icons` and `mzizi-icons`; words in a colour drawn in its text shade, readable in light and dark; and `/v1/changelog` lists 4.74.0 to 4.79.0. 725 components (was 712).
