@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "35e656d4fa154b5e37b49590bc70344ccf5b121e",
+  "ref": "d8862aba8964d271983a08a40578e50a449c861e",
   "pinned": "2026-12-29",
-  "note": "mzizi-registry v4.83.0 (the merge of #941): the shell takes an app's own link component, chat and settings fixes, and the resilience crate's new parts; previous pin was c46bc9f (#937, v4.82.0)"
+  "note": "mzizi-registry v4.84.0 (the merge of #945): the side menu that moves the page aside, mzizi-icon-picker and mzizi-copy-button, a group of checkboxes; previous pin was 35e656d (#941, v4.83.0)"
 }

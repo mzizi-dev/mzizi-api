@@ -74,6 +74,15 @@ impl Reply {
         }
     }
 
+    /// Any other bytes, such as a picture, with the given headers.
+    pub fn bytes(status: u16, body: Vec<u8>, headers: &[(&str, &str)]) -> Self {
+        Reply {
+            status,
+            headers: headers.into(),
+            body: Some(body),
+        }
+    }
+
     /// The body as UTF-8 (tests).
     pub fn body_text(&self) -> &str {
         self.body

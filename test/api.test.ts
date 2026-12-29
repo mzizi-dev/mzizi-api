@@ -485,6 +485,19 @@ describe("architecture and content", () => {
   // = insetPx 14, controlGapPx 9, labelGapPx/itemGapPx 7, leadingBody 1.5
   // (controlGapPx was 7 before v4.45.0). Typed out from the owner's floor,
   // not read back from src/data.
+  it("serves each brand's mark as a picture", async () => {
+    for (const brand of ["nyuchi", "mukoko", "kweli", "bundu", "bundu-family"])
+      for (const theme of ["light", "dark"]) {
+        const res = await get(`/v1/brand/marks/${brand}-${theme}.png`);
+        expect(res.status, `${brand}-${theme}`).toBe(200);
+        expect(res.headers.get("content-type")).toBe("image/png");
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        expect([...bytes.slice(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47]);
+      }
+    for (const file of ["mukoko.png", "-light.png", "gone-dark.png"])
+      expect((await get(`/v1/brand/marks/${file}`)).status, file).toBe(404);
+  });
+
   it("serves the spacing floor on /v1/brand's accessibility block", async () => {
     const body = (await (await get("/v1/brand")).json()) as {
       accessibility: Record<string, unknown>;

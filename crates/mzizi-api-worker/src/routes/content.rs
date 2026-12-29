@@ -67,6 +67,66 @@ fn strip_first(v: Option<&Value>, pattern: &str) -> String {
     js::to_js_string(v).replacen(pattern, "", 1)
 }
 
+/// The bytes of a base64 text with the standard alphabet, or `None` where it is not one.
+fn from_base64(text: &str) -> Option<Vec<u8>> {
+    let mut out = Vec::with_capacity(text.len() / 4 * 3);
+    let (mut bits, mut held) = (0u32, 0u32);
+    for c in text.trim_end_matches('=').bytes() {
+        let six = match c {
+            b'A'..=b'Z' => c - b'A',
+            b'a'..=b'z' => c - b'a' + 26,
+            b'0'..=b'9' => c - b'0' + 52,
+            b'+' => 62,
+            b'/' => 63,
+            _ => return None,
+        };
+        bits = (bits << 6) | u32::from(six);
+        held += 6;
+        if held >= 8 {
+            held -= 8;
+            out.push(u8::try_from((bits >> held) & 0xff).ok()?);
+        }
+    }
+    Some(out)
+}
+
+/// `/v1/brand/marks/{brand}-{theme}.png`: the picture that the `app-brand-mark`
+/// component draws, at an address of its own, for an email or a store page.
+pub fn brand_mark(c: &Ctx) -> Reply {
+    let file = c.param(0);
+    let picture = file
+        .strip_suffix(".png")
+        .and_then(|name| name.rsplit_once('-'))
+        .filter(|(brand, theme)| !brand.is_empty() && matches!(*theme, "light" | "dark"))
+        .and_then(|(brand, theme)| {
+            let names = [
+                format!("{brand}-icon-{theme}.png"),
+                format!("{brand}-mark-{theme}.png"),
+            ];
+            data::read_astro("app-brand-mark")?
+                .files
+                .into_iter()
+                .filter(|f| f.encoding.as_deref() == Some("base64"))
+                .find(|f| {
+                    let base = f.path.rsplit('/').next().unwrap_or_default();
+                    names.iter().any(|name| name == base)
+                })
+        })
+        .and_then(|f| from_base64(&f.content));
+    let Some(picture) = picture else {
+        return json(
+            &ErrorBody {
+                error: format!("Brand mark \"{file}\" not found"),
+            },
+            404,
+            CORS,
+        );
+    };
+    let mut reply = Reply::bytes(200, picture, CORS_CACHE);
+    reply.headers.set("Content-Type", "image/png");
+    reply
+}
+
 pub fn brand(_: &Ctx) -> Reply {
     let brand = data::brand();
     let meta = brand.get("brandMeta").cloned().unwrap_or(Value::Null);
