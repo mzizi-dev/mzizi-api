@@ -88,6 +88,7 @@ const V1_GET: &[(&str, Handler)] = &[
     ("", content::discovery),
     ("/health", content::health),
     ("/brand", content::brand),
+    ("/brand/marks/:file", content::brand_mark),
     ("/changelog", content::changelog),
     ("/changelog/:version", content::changelog_version),
     ("/skills", content::skills),

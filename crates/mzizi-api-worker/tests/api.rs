@@ -968,6 +968,35 @@ fn ships_a_binary_only_items_files_as_base64() {
     assert!(files[0]["content"].as_str().unwrap().starts_with("iVBORw"));
 }
 
+#[test]
+fn serves_each_brands_mark_as_a_picture() {
+    for brand in ["nyuchi", "mukoko", "kweli", "bundu", "bundu-family"] {
+        for theme in ["light", "dark"] {
+            let res = get(&format!("/v1/brand/marks/{brand}-{theme}.png"));
+            assert_eq!(res.status, 200, "{brand}-{theme}");
+            assert_eq!(res.headers.get("content-type"), Some("image/png"));
+            assert_eq!(res.headers.get("access-control-allow-origin"), Some("*"));
+            let bytes = res.body.as_deref().unwrap();
+            assert!(bytes.starts_with(b"\x89PNG\r\n\x1a\n"), "{brand}-{theme}");
+            assert!(bytes.ends_with(b"IEND\xaeB\x60\x82"), "{brand}-{theme}");
+        }
+    }
+    for file in [
+        "mukoko.png",
+        "mukoko-light.svg",
+        "-light.png",
+        "gone-dark.png",
+        "app-brand-mark.astro",
+    ] {
+        let res = get(&format!("/v1/brand/marks/{file}"));
+        assert_eq!(res.status, 404, "{file}");
+        assert_eq!(
+            body(&res)["error"],
+            format!("Brand mark \"{file}\" not found")
+        );
+    }
+}
+
 // ── /v1/skills ─────────────────────────────────────────────────────────────
 
 #[test]

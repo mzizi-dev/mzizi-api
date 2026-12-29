@@ -24,6 +24,14 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Added — `GET /v1/brand/marks/{brand}-{theme}.png` (2026-12-29)
+
+Refs mzizi-dev/mzizi-registry#903. Each brand's mark as a picture file, such as `mukoko-light.png`, for a place that needs an address: an email, a store page, a sign-in screen. The brands are `nyuchi`, `mukoko`, `kweli`, `bundu` and `bundu-family`; `light` is for a light background. The pictures are the ones that `app-brand-mark` draws, and any other name answers 404.
+
+### Changed — the registry pin moves to v4.84.0 (2026-12-29)
+
+Refs mzizi-dev/mzizi-registry#945. Two components more: `mzizi-icon-picker` and `mzizi-copy-button`. `app-shell` with `drawer="slide"` opens and closes from one button and a swipe, and `app-form-field` takes a group of checkboxes. `/openapi` lists the brand marks.
+
 ### Added — `GET /v1/engineering-constraints` (2026-12-29)
 
 Refs #161. The seven engineering constraints, in order, from the registry's doctrine: `name`, `title`, `description`, `principles`, `expression` (how it is met), `check` (how it is checked), `source`, `version`, `doctrineVersion` and `sortOrder`. The same shape as `/v1/ubuntu/principles`. `/v1` lists it. The agent server already answers it, as `get_doctrine` with `topic: engineering-constraints`.

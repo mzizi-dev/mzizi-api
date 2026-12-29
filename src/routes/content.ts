@@ -9,6 +9,7 @@ import {
   components,
   doctrine,
   readAiInstruction,
+  readAstro,
   samples,
   skills,
 } from "../data";
@@ -42,6 +43,27 @@ export function registerContent(v1: Hono) {
         "Cache-Control": "no-cache, no-store",
         "Access-Control-Allow-Origin": "*",
       },
+    );
+  });
+
+  // The picture that `app-brand-mark` draws, at an address of its own, for an
+  // email or a store page: /brand/marks/{brand}-{theme}.png.
+  v1.get("/brand/marks/:file", (c) => {
+    const file = c.req.param("file");
+    const [, name, theme] = /^(.+)-(light|dark)\.png$/s.exec(file) ?? [];
+    const names = [`${name}-icon-${theme}.png`, `${name}-mark-${theme}.png`];
+    const picture =
+      name &&
+      readAstro("app-brand-mark")?.files.find(
+        (f) =>
+          f.encoding === "base64" &&
+          names.includes(f.path.split("/").pop() ?? ""),
+      );
+    if (!picture)
+      return json({ error: `Brand mark "${file}" not found` }, 404, CORS);
+    return new Response(
+      Uint8Array.from(atob(picture.content), (ch) => ch.charCodeAt(0)),
+      { headers: { ...CORS_CACHE, "Content-Type": "image/png" } },
     );
   });
 
