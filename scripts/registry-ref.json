@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "40e73a1ab4a78bc142eb4319965d8242aa540937",
+  "ref": "e1e83175f9243259fc8cd746ec91f2aede6cc4ba",
   "pinned": "2026-12-29",
-  "note": "mzizi-registry v4.73.0 (the merge of #924): field edges that can be seen, progress that fills by its own maximum, a limit on the size of a Markdown table, and 263 items that list every file they import; previous pin was d40183f (#923, v4.72.0)"
+  "note": "mzizi-registry v4.79.0 (the merge of #930): the shared workspace and chat parts (task item and column, side panel, action menu, search field, chat message, message box, pick list, sidebar), text in a colour's readable shade, and card, header and small-control fixes; previous pin was 40e73a1 (#924, v4.73.0)"
 }
