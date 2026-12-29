@@ -141,6 +141,7 @@ const REG_4830_ENTRIES = expectFor(
     "/api/v1/architecture",
     "/api/v1/changelog",
     "/api/v1/search?layer=2",
+    "/api/v1/search?q=x",
     "/api/v1/stats",
     "/api/v1/ui?node=3",
     "/v1",
@@ -151,6 +152,7 @@ const REG_4830_ENTRIES = expectFor(
     "/v1/rs/mzizi-seo",
     "/v1/search?category=primitives",
     "/v1/search?layer=2",
+    "/v1/search?layer=3&node=2",
     "/v1/search?node=2",
     "/v1/search?q=button",
     "/v1/stats",
@@ -194,6 +196,12 @@ const REG_4830_ENTRIES = expectFor(
 );
 const EXPECTED = {
   ...REG_4830_ENTRIES,
+  // A new route: 404 to 200.
+  "GET /v1/engineering-constraints": {
+    allow: ["status", "header:cache-control", "body"],
+    status: 404,
+    why: "The seven engineering constraints get a route (#161).",
+  },
 };
 
 // ── Build the request list ─────────────────────────────────────────────────
