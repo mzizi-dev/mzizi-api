@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "71c8e52829846bb073b48f721c3d0cffa3464e93",
+  "ref": "c46bc9fe534ec295ccc39341a7f9b44b43c4e33f",
   "pinned": "2026-12-29",
-  "note": "mzizi-registry v4.81.0 (the merge of #936): the parts of a pay page (order summary, ways to pay, payment status and receipt), and a currency's minor unit from ISO 4217; previous pin was 60f82eb (#931, v4.80.0)"
+  "note": "mzizi-registry v4.82.0 (the merge of #937): app-notice, one thing a person still has to do, at the top of an app; previous pin was 71c8e52 (#936, v4.81.0)"
 }

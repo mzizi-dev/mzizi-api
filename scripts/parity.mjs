@@ -129,38 +129,29 @@ const HEADERS_COMPARED =
 // 404-message entry (`GET /v1/rs/*`) were pruned once production served them
 // (they are in #100 and #76). A trailing `/*` key still matches every path
 // under that prefix.
-// Production serves registry 60f82eb (v4.80.0), so the entries that bridged earlier pins were pruned
+// Production serves registry 71c8e52 (v4.81.0), so the entries that bridged earlier pins were pruned
 // (they are in the pull requests that moved each pin).
 const expectFor = (why, paths) =>
   Object.fromEntries(paths.map((p) => [`GET ${p}`, { allow: ["body"], why }]));
-// Pin 60f82eb to the v4.81.0 merge. Remove these entries once production serves the pin.
-const REG_4810_ENTRIES = expectFor(
-  "mzizi-registry v4.81.0: the parts of a pay page, a currency's minor unit from ISO 4217, and the changelog. Production still serves 60f82eb.",
+// Pin 71c8e52 to the v4.82.0 merge. Remove these entries once production serves the pin.
+const REG_4820_ENTRIES = expectFor(
+  "mzizi-registry v4.82.0: the app-notice row, and the changelog. Production still serves 71c8e52.",
   [
     "/api/v1",
     "/api/v1/architecture",
     "/api/v1/changelog",
-    "/api/v1/search?layer=2",
-    "/api/v1/search?q=x",
     "/api/v1/stats",
     "/api/v1/ui?node=3",
     "/v1",
     "/v1/architecture",
-    "/v1/architecture/nodes/2",
+    "/v1/architecture/nodes/7",
     "/v1/changelog",
-    "/v1/search?category=primitives",
-    "/v1/search?layer=2",
-    "/v1/search?layer=3&node=2",
-    "/v1/search?node=2",
     "/v1/search?q=button",
-    "/v1/search?q=button&node=2&category=primitives",
     "/v1/stats",
     "/v1/stats?days=500",
     "/v1/stats?days=7",
     "/v1/stats?days=abc",
     "/v1/ui",
-    "/v1/ui/money",
-    "/v1/ui/order-summary",
     "/v1/ui?collection=components",
     "/v1/ui?collection=documentation",
     "/v1/ui?collection=primitives",
@@ -183,20 +174,8 @@ const REG_4810_ENTRIES = expectFor(
     "/v1/ui?type=registry%3Aui",
   ],
 );
-// Three components get their first Rust build, so their Rust document exists: 404 to 200.
-const REG_4810_RUST = Object.fromEntries(
-  ["app-money", "money", "order-summary"].map((n) => [
-    `GET /v1/rs/${n}`,
-    {
-      allow: ["status", "header:cache-control", "body"],
-      status: 404,
-      why: "mzizi-registry v4.81.0 gives this component its first Rust build.",
-    },
-  ]),
-);
 const EXPECTED = {
-  ...REG_4810_ENTRIES,
-  ...REG_4810_RUST,
+  ...REG_4820_ENTRIES,
 };
 
 // ── Build the request list ─────────────────────────────────────────────────
