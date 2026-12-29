@@ -129,39 +129,89 @@ const HEADERS_COMPARED =
 // 404-message entry (`GET /v1/rs/*`) were pruned once production served them
 // (they are in #100 and #76). A trailing `/*` key still matches every path
 // under that prefix.
-// Production serves registry 6d8d4c1 (v4.71.0), so the entries that bridged earlier pins were pruned
+// Production serves registry d40183f (v4.72.0), so the entries that bridged earlier pins were pruned
 // (they are in the pull requests that moved each pin).
 const expectFor = (why, paths) =>
   Object.fromEntries(paths.map((p) => [`GET ${p}`, { allow: ["body"], why }]));
-// Pin 6d8d4c1 to d40183f (mzizi-registry v4.72.0). Remove these entries once production serves the pin.
-const REG_4720_ENTRIES = expectFor(
-  "mzizi-registry v4.72.0: the twelve chat and workspace icons, the shared footer and app list, the app shell, the update prompt, ticket prices in the event's own currency, and the 4.72.0 changelog. Production still serves 6d8d4c1.",
+// Pin d40183f to 40e73a1 (mzizi-registry v4.73.0). Remove these entries once production serves the pin.
+const REG_4730_ENTRIES = expectFor(
+  "mzizi-registry v4.73.0: the theme-toggle item, the install lists, field and control fixes, the table limit in markdown-parse, and the 4.73.0 changelog. Production still serves d40183f.",
   [
+    "/api/v1",
+    "/api/v1/architecture",
     "/api/v1/changelog",
-    "/api/v1/search?q=x",
+    "/api/v1/stats",
     "/api/v1/ui?node=3",
+    "/v1",
+    "/v1/architecture",
+    "/v1/architecture/nodes/7",
     "/v1/changelog",
-    "/v1/rs/mzizi-footer",
-    "/v1/rs/mzizi-update-prompt",
-    "/v1/rs/site-icons",
+    "/v1/rs/input",
+    "/v1/rs/markdown-renderer",
+    "/v1/rs/mzizi-tokens-rust",
+    "/v1/rs/progress",
+    "/v1/search?q=button",
+    "/v1/stats",
+    "/v1/stats?days=500",
+    "/v1/stats?days=7",
+    "/v1/stats?days=abc",
     "/v1/ui",
-    "/v1/ui/app-shell",
-    "/v1/ui/app-switcher",
-    "/v1/ui/money",
-    "/v1/ui/mzizi-footer",
-    "/v1/ui/mzizi-icons",
-    "/v1/ui/mzizi-registration-card",
-    "/v1/ui/mzizi-rsvp-button",
-    "/v1/ui/mzizi-update-prompt",
-    "/v1/ui/site-icons",
+    "/v1/ui/address-input",
+    "/v1/ui/assignee-picker",
+    "/v1/ui/code-editor",
+    "/v1/ui/comment-on-paragraph",
+    "/v1/ui/currency-input",
+    "/v1/ui/input",
+    "/v1/ui/input-group",
+    "/v1/ui/language-switcher",
+    "/v1/ui/location-picker",
+    "/v1/ui/markdown-parse",
+    "/v1/ui/member-list",
+    "/v1/ui/mention-input",
+    "/v1/ui/mobile-money-selector",
+    "/v1/ui/music-selector",
+    "/v1/ui/mzizi-tokens-rust",
+    "/v1/ui/progress",
+    "/v1/ui/radio-group",
+    "/v1/ui/recurrence-picker",
+    "/v1/ui/send-money-flow",
+    "/v1/ui/split-bill",
+    "/v1/ui/switch",
+    "/v1/ui/symptom-checker",
+    "/v1/ui/textarea",
+    "/v1/ui/time-picker",
+    "/v1/ui/toggle",
+    "/v1/ui?collection=components",
+    "/v1/ui?collection=documentation",
+    "/v1/ui?collection=primitives",
+    "/v1/ui?limit=0",
     "/v1/ui?limit=abc",
     "/v1/ui?node=-1",
+    "/v1/ui?node=2",
+    "/v1/ui?node=2&limit=5&offset=3",
+    "/v1/ui?node=999",
+    "/v1/ui?offset=570",
+    "/v1/ui?owner=framework",
+    "/v1/ui?owner=mzizi",
     "/v1/ui?owner=nyuchi",
+    "/v1/ui?type=registry%3Abase",
+    "/v1/ui?type=registry%3Ablock",
+    "/v1/ui?type=registry%3Ahook",
+    "/v1/ui?type=registry%3Aitem",
+    "/v1/ui?type=registry%3Alib",
+    "/v1/ui?type=registry%3Atheme",
     "/v1/ui?type=registry%3Aui",
   ],
 );
 const EXPECTED = {
-  ...REG_4720_ENTRIES,
+  ...REG_4730_ENTRIES,
+  // 263 items now list every item they import (mzizi-registry#867). Only the install list differs.
+  "GET /v1/ui/*": {
+    allow: ["body"],
+    status: 200,
+    only: "body $.registryDependencies",
+    why: "mzizi-registry v4.73.0: each item lists every item it imports. Remove this entry once production serves the pin.",
+  },
   // A trailing `/*` matches every path under that prefix: one 200 per component
   // that has a Rust build.
   "GET /v1/rs/*": {
