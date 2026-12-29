@@ -141,6 +141,7 @@ const REG_4810_ENTRIES = expectFor(
     "/api/v1/architecture",
     "/api/v1/changelog",
     "/api/v1/search?layer=2",
+    "/api/v1/search?q=x",
     "/api/v1/stats",
     "/api/v1/ui?node=3",
     "/v1",
@@ -151,6 +152,8 @@ const REG_4810_ENTRIES = expectFor(
     "/v1/search?layer=2",
     "/v1/search?layer=3&node=2",
     "/v1/search?node=2",
+    "/v1/search?q=button",
+    "/v1/search?q=button&node=2&category=primitives",
     "/v1/stats",
     "/v1/stats?days=500",
     "/v1/stats?days=7",
@@ -180,8 +183,20 @@ const REG_4810_ENTRIES = expectFor(
     "/v1/ui?type=registry%3Aui",
   ],
 );
+// Three components get their first Rust build, so their Rust document exists: 404 to 200.
+const REG_4810_RUST = Object.fromEntries(
+  ["app-money", "money", "order-summary"].map((n) => [
+    `GET /v1/rs/${n}`,
+    {
+      allow: ["status", "header:cache-control", "body"],
+      status: 404,
+      why: "mzizi-registry v4.81.0 gives this component its first Rust build.",
+    },
+  ]),
+);
 const EXPECTED = {
   ...REG_4810_ENTRIES,
+  ...REG_4810_RUST,
 };
 
 // ── Build the request list ─────────────────────────────────────────────────
