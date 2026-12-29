@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — registry pin moves to v4.73.0 (2026-12-29)
+
+`scripts/registry-ref.json` pins mzizi-registry `40e73a1` (v4.73.0, mzizi-registry#924; was `d40183f`, v4.72.0). A caller sees: 263 components whose `registryDependencies` now name every component they import, so installing one of them alone compiles; `theme-toggle` as a component of its own; corrections to the fields and small controls; a limit on very large tables in `markdown-parse`; and `/v1/changelog` lists 4.73.0. 712 components (was 711).
+
 ### Changed — registry pin moves to v4.72.0 (2026-12-28)
 
 `scripts/registry-ref.json` pins mzizi-registry `d40183f` (v4.72.0, mzizi-registry#923; was `6d8d4c1`, v4.71.0). A caller sees: twelve more icons in `site-icons` and `mzizi-icons`; `mzizi-footer` as the one footer of every Mukoko app, with the list of apps that `app-switcher` shows; `mzizi-update-prompt` naming the running and the ready release; `mzizi-registration-card` and `mzizi-rsvp-button` with prices in the event's own currency; and `/v1/changelog` lists 4.72.0. Still 711 components. **Breaking:** `MziziFooter` requires `appName` and loses `companyName`, `showMineralStrip` and its built-in link columns.

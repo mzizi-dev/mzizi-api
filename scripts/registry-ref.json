@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "d40183f889d7face4d69d550a2c14e51b385afda",
-  "pinned": "2026-12-28",
-  "note": "mzizi-registry v4.72.0 (the merge of #923): twelve icons for chat and workspace apps, one footer and one app list for every Mukoko app, and ticket prices in the event's own currency; previous pin was 6d8d4c1 (#908, v4.71.0)"
+  "ref": "40e73a1ab4a78bc142eb4319965d8242aa540937",
+  "pinned": "2026-12-29",
+  "note": "mzizi-registry v4.73.0 (the merge of #924): field edges that can be seen, progress that fills by its own maximum, a limit on the size of a Markdown table, and 263 items that list every file they import; previous pin was d40183f (#923, v4.72.0)"
 }
