@@ -135,24 +135,21 @@ const expectFor = (why, paths) =>
   Object.fromEntries(paths.map((p) => [`GET ${p}`, { allow: ["body"], why }]));
 // Pin 35e656d to the v4.84.0 merge. Remove these entries once production serves the pin.
 const REG_4840_ENTRIES = expectFor(
-  "mzizi-registry v4.84.0: two components more (mzizi-icon-picker, mzizi-copy-button), the side menu, the search box, the checkbox group, and the changelog. Production still serves 35e656d.",
+  "mzizi-registry v4.84.0: two components more (mzizi-icon-picker, mzizi-copy-button), the side menu, the search box, the checkbox group, the changelog, and the brand marks and engineering constraints in the API description. Production still serves 35e656d.",
   [
+    "/api/openapi",
     "/api/v1",
     "/api/v1/architecture",
     "/api/v1/changelog",
-    "/api/v1/search?layer=2",
     "/api/v1/search?q=x",
     "/api/v1/stats",
     "/api/v1/ui?node=3",
+    "/openapi",
+    "/openapi?format=json",
     "/v1",
     "/v1/architecture",
     "/v1/architecture/nodes/6",
-    "/v1/architecture/nodes/7",
     "/v1/changelog",
-    "/v1/search?category=primitives",
-    "/v1/search?layer=2",
-    "/v1/search?layer=3&node=2",
-    "/v1/search?node=2",
     "/v1/search?q=button",
     "/v1/stats",
     "/v1/stats?days=500",
