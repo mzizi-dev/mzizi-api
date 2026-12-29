@@ -24,6 +24,13 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Security — `serde_json` and `url` move past known flaws (2026-12-29)
+
+Refs #72.
+
+- **Fixed:** `serde_json` is 1.0.157 (was 1.0.154) and `url` is 2.5.9 (was 2.5.8). In the old versions, input built for the purpose could overflow the stack and end the request ([RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650), [RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592)); [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649) and [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659) are cleared too. `cargo audit` reports no vulnerability. No answer changes.
+- **Added:** a pull request can no longer add a package with a known high or critical flaw (`dependencies / new dependencies`), and security checks at commit time: `.pre-commit-config.yaml` calls the hooks that all Mzizi repos share. `pre-commit install` turns them on in a clone. They stop a secret or a new Semgrep finding before it is committed.
+
 ### Added — `GET /v1/brand/marks/{brand}-{theme}.png` (2026-12-29)
 
 Refs mzizi-dev/mzizi-registry#903. Each brand's mark as a picture file, such as `mukoko-light.png`, for a place that needs an address: an email, a store page, a sign-in screen. The brands are `nyuchi`, `mukoko`, `kweli`, `bundu` and `bundu-family`; `light` is for a light background. The pictures are the ones that `app-brand-mark` draws, and any other name answers 404.

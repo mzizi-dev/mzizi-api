@@ -22,6 +22,12 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  # A pull request may not add a dependency with a known high or critical
+  # advisory. Shared across mzizi-dev; it compares lockfiles and installs nothing.
+  dependencies:
+    name: dependencies
+    uses: mzizi-dev/.github/.github/workflows/reusable-dependencies.yml@6da98c8f76e1341ca59293626bb884130f5090bb # v0.31.0
+
   worker:
     name: worker
     runs-on: ubuntu-latest
