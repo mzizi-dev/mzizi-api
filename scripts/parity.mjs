@@ -175,6 +175,7 @@ const REG_4850_ENTRIES = expectFor(
     "/v1/ui/mzizi-media",
     "/v1/ui/mzizi-page",
     "/v1/ui/mzizi-toast-provider",
+    "/v1/ui/mzizi-tokens",
     "/v1/ui/mzizi-tokens-arkts",
     "/v1/ui/mzizi-tokens-globals",
     "/v1/ui/mzizi-tokens-kotlin",
