@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "60f82ebd5ef7f47be3da09a603b08d1802a960d0",
+  "ref": "71c8e52829846bb073b48f721c3d0cffa3464e93",
   "pinned": "2026-12-29",
-  "note": "mzizi-registry v4.80.0 (the merge of #931): the plugin row (mzizi-plugin-item, mzizi-plugin-state) and a Markdown reader that takes a long line in linear time; previous pin was e1e8317 (#930, v4.79.0)"
+  "note": "mzizi-registry v4.81.0 (the merge of #936): the parts of a pay page (order summary, ways to pay, payment status and receipt), and a currency's minor unit from ISO 4217; previous pin was 60f82eb (#931, v4.80.0)"
 }

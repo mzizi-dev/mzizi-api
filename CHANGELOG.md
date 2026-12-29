@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — registry pin moves to v4.81.0 (2026-12-29)
+
+`scripts/registry-ref.json` pins mzizi-registry `71c8e52` (v4.81.0, mzizi-registry#936; was `60f82eb`, v4.80.0). A caller sees four new components for a pay page, `payment-method-picker`, `payment-status`, `payment-receipt` and the `payment-parts` they share; `order-summary` rebuilt as one of them, with an Astro and a Rust build; `money` with a Rust build, and a currency's minor unit from ISO 4217; and `/v1/changelog` lists 4.81.0. 731 components (was 727).
+
 ### Changed — registry pin moves to v4.80.0 (2026-12-29)
 
 `scripts/registry-ref.json` pins mzizi-registry `60f82eb` (v4.80.0, mzizi-registry#931; was `e1e8317`, v4.79.0). A caller sees two new components, `mzizi-plugin-item` (one plugin with its state in words and one button) and `mzizi-plugin-state`; `markdown-parse` reads a very long line in linear time; and `/v1/changelog` lists 4.80.0. 727 components (was 725).

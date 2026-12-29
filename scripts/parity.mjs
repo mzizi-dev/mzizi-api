@@ -129,29 +129,35 @@ const HEADERS_COMPARED =
 // 404-message entry (`GET /v1/rs/*`) were pruned once production served them
 // (they are in #100 and #76). A trailing `/*` key still matches every path
 // under that prefix.
-// Production serves registry e1e8317 (v4.79.0), so the entries that bridged earlier pins were pruned
+// Production serves registry 60f82eb (v4.80.0), so the entries that bridged earlier pins were pruned
 // (they are in the pull requests that moved each pin).
 const expectFor = (why, paths) =>
   Object.fromEntries(paths.map((p) => [`GET ${p}`, { allow: ["body"], why }]));
-// Pin e1e8317 to the v4.80.0 merge. Remove these entries once production serves the pin.
-const REG_4800_ENTRIES = expectFor(
-  "mzizi-registry v4.80.0: the plugin row and its states, the Markdown reader's long-line fix, and the changelog. Production still serves e1e8317.",
+// Pin 60f82eb to the v4.81.0 merge. Remove these entries once production serves the pin.
+const REG_4810_ENTRIES = expectFor(
+  "mzizi-registry v4.81.0: the parts of a pay page, a currency's minor unit from ISO 4217, and the changelog. Production still serves 60f82eb.",
   [
     "/api/v1",
     "/api/v1/architecture",
     "/api/v1/changelog",
+    "/api/v1/search?layer=2",
     "/api/v1/stats",
     "/api/v1/ui?node=3",
     "/v1",
     "/v1/architecture",
-    "/v1/architecture/nodes/6",
+    "/v1/architecture/nodes/2",
     "/v1/changelog",
+    "/v1/search?category=primitives",
+    "/v1/search?layer=2",
+    "/v1/search?layer=3&node=2",
+    "/v1/search?node=2",
     "/v1/stats",
     "/v1/stats?days=500",
     "/v1/stats?days=7",
     "/v1/stats?days=abc",
     "/v1/ui",
-    "/v1/ui/markdown-parse",
+    "/v1/ui/money",
+    "/v1/ui/order-summary",
     "/v1/ui?collection=components",
     "/v1/ui?collection=documentation",
     "/v1/ui?collection=primitives",
@@ -175,7 +181,7 @@ const REG_4800_ENTRIES = expectFor(
   ],
 );
 const EXPECTED = {
-  ...REG_4800_ENTRIES,
+  ...REG_4810_ENTRIES,
 };
 
 // ── Build the request list ─────────────────────────────────────────────────
