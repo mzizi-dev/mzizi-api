@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "c46bc9fe534ec295ccc39341a7f9b44b43c4e33f",
+  "ref": "35e656d4fa154b5e37b49590bc70344ccf5b121e",
   "pinned": "2026-12-29",
-  "note": "mzizi-registry v4.82.0 (the merge of #937): app-notice, one thing a person still has to do, at the top of an app; previous pin was 71c8e52 (#936, v4.81.0)"
+  "note": "mzizi-registry v4.83.0 (the merge of #941): the shell takes an app's own link component, chat and settings fixes, and the resilience crate's new parts; previous pin was c46bc9f (#937, v4.82.0)"
 }
