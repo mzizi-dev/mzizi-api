@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — the API serves registry 4.85.0 (2026-12-29)
+
+Refs mzizi-dev/mzizi-registry#943 and mzizi-dev/mzizi-registry#948. In dark, a card is `#1E1D1A`, a menu and a quiet button are `#2E2C29`, and a border is `#393734`, in `/v1/brand` and in every token file. The phone page edge, `--space-page-x`, is 21px (it was 17px), and `site-mineral-strip` makes 6px of room for itself. There are still 734 components.
+
 ### Added — `GET /v1/brand/marks/{brand}-{theme}.png` (2026-12-29)
 
 Refs mzizi-dev/mzizi-registry#903. Each brand's mark as a picture file, such as `mukoko-light.png`, for a place that needs an address: an email, a store page, a sign-in screen. The brands are `nyuchi`, `mukoko`, `kweli`, `bundu` and `bundu-family`; `light` is for a light background. The pictures are the ones that `app-brand-mark` draws, and any other name answers 404.
