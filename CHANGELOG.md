@@ -24,6 +24,10 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Fixed — verify the complete brand stylesheet (#80)
+
+The gateway checks the registry renderer’s complete, canonically formatted stylesheet and rejects duplicate family names before deriving the text pairs. The current /v1/brand response is unchanged.
+
 ### Changed — the API serves registry 4.85.0 (2026-12-29)
 
 Refs mzizi-dev/mzizi-registry#943 and mzizi-dev/mzizi-registry#948. In dark, a card is `#1E1D1A`, a menu and a quiet button are `#2E2C29`, and a border is `#393734`, in `/v1/brand` and in every token file. The phone page edge, `--space-page-x`, is 21px (it was 17px), and `site-mineral-strip` makes 6px of room for itself. There are still 734 components.

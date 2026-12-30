@@ -100,6 +100,8 @@ await build({
   target: "node20",
   outfile,
   logLevel: "warning",
+  // Prettier loads its CSS parser dynamically; resolve from our locked dependencies.
+  external: ["prettier"],
   plugins: [
     {
       name: "registry-resolve",
