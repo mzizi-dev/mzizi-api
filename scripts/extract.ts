@@ -71,7 +71,12 @@ import {
   spacing,
   typography,
 } from "@/lib/tokens/brand.source";
-import { textOnBaseTier } from "@/scripts/render-globals-css";
+import { renderGlobalsCss, textOnBaseTier } from "@/scripts/render-globals-css";
+import {
+  assertUniqueFamilyNames,
+  assertGeneratedCss,
+} from "./brand-text-check";
+import { format, getFileInfo, resolveConfig } from "prettier";
 import { OPENAPI_YAML } from "@/lib/openapi.generated";
 import { COMPONENT_RENAMES } from "@/lib/component-renames";
 import { CRATE_GIT, crateFor } from "@/lib/rust-crates";
@@ -289,95 +294,64 @@ async function checkHandlers(
 }
 
 /**
- * The 21 colour families, each entry with its `-text` pair merged in:
- * `textLight` / `textDark`, the family as text on `--base`
- * (mzizi-registry#316). The values come from the registry's own
- * `textOnBaseTier()` (scripts/render-globals-css.ts), called on all 21
- * families as `renderGlobalsCss()` calls it, so they are the values the
- * registry writes as `--{mineral,heritage,exp}-<name>-text` in
- * mzizi-tokens-globals.css.
- *
- * Fails the build if any family has no text pair, and if any value differs
- * from the one in that stylesheet at the pinned commit (read from the checkout,
- * whose path build-data.mjs passes as argv[3]), or the stylesheet carries a
- * `-text` family this data doesn't.
+ * Derive the text pair from the pinned registry renderer. Compare the entire
+ * generated stylesheet, not a fragile selector/hex subset, and reject name
+ * collisions before the registry's bare-name keyed maps can overwrite data.
  */
-function withTextOnBase() {
+async function withTextOnBase() {
   const sections = [
     { key: "minerals", prefix: "mineral", rows: minerals },
     { key: "heritageColors", prefix: "heritage", rows: heritageColors },
     { key: "experimentalColors", prefix: "exp", rows: experimentalColors },
   ] as const;
-  const tier = textOnBaseTier(
-    sections.flatMap((s) =>
-      s.rows.map((r) => ({
-        name: r.name,
-        lightHex: r.lightHex,
-        darkHex: r.darkHex,
-      })),
-    ),
-  );
-
+  assertUniqueFamilyNames(sections);
   const registryDir = process.argv[3];
   if (!registryDir)
     throw new Error("extract: argv[3] must be the registry checkout");
-  const css = readFileSync(
-    join(registryDir, "components/registry/n1-tokens/mzizi-tokens-globals.css"),
-    "utf8",
+  const cssPath = join(
+    registryDir,
+    "components/registry/n1-tokens/mzizi-tokens-globals.css",
   );
-  const block = (selector: string) => {
-    const at = css.indexOf(`\n${selector} {\n`);
-    if (at < 0)
-      throw new Error(`mzizi-tokens-globals.css: no \`${selector} {\` block`);
-    const body = css.slice(at, css.indexOf("\n}", at));
-    return new Map(
-      [
-        ...body.matchAll(
-          /--((?:mineral|heritage|exp)-[a-z]+)-text:\s*(#[0-9a-fA-F]{6});/g,
-        ),
-      ].map(([, name, hex]) => [name, hex.toUpperCase()]),
-    );
-  };
-  const cssText = {
-    light: block(":root"),
-    dark: block('[data-theme="dark"]'),
-  };
+  const { ignored, inferredParser } = await getFileInfo(cssPath, {
+    ignorePath: join(registryDir, ".prettierignore"),
+    resolveConfig: true,
+  });
+  const generated = renderGlobalsCss(
+    minerals,
+    heritageColors,
+    experimentalColors,
+  );
+  // Match registry sync-tokens.ts: format the renderer's output with the
+  // pinned checkout's config before checking the committed bytes.
+  const expected =
+    ignored || !inferredParser
+      ? generated
+      : await format(generated, {
+          ...(await resolveConfig(cssPath)),
+          filepath: cssPath,
+        });
+  assertGeneratedCss(readFileSync(cssPath, "utf8"), expected);
 
-  const problems: string[] = [];
-  const served = new Set<string>();
-  const out = Object.fromEntries(
-    sections.map((s) => [
-      s.key,
-      s.rows.map((r) => {
-        const t = tier.get(r.name);
-        const id = `${s.prefix}-${r.name}`;
-        served.add(id);
-        if (!t?.light.hex || !t?.dark.hex) {
-          problems.push(`${id}: textOnBaseTier() gave no text pair`);
-          return r;
-        }
-        for (const mode of ["light", "dark"] as const) {
-          const want = cssText[mode].get(id);
-          if (want !== t[mode].hex)
-            problems.push(
-              `${id} ${mode}: textOnBaseTier() ${t[mode].hex}, mzizi-tokens-globals.css --${id}-text ${want ?? "(absent)"}`,
-            );
-        }
-        return { ...r, textLight: t.light.hex, textDark: t.dark.hex };
-      }),
-    ]),
+  return Object.fromEntries(
+    sections.map((s) => {
+      const tier = textOnBaseTier(
+        s.rows.map((r) => ({
+          name: r.name,
+          lightHex: r.lightHex,
+          darkHex: r.darkHex,
+        })),
+      );
+      return [
+        s.key,
+        s.rows.map((r) => {
+          const t = tier.get(r.name);
+          if (!t?.light.hex || !t?.dark.hex)
+            throw new Error(`extract: ${s.prefix}-${r.name}: no text pair`);
+          return { ...r, textLight: t.light.hex, textDark: t.dark.hex };
+        }),
+      ];
+    }),
   );
-  for (const mode of ["light", "dark"] as const)
-    for (const id of cssText[mode].keys())
-      if (!served.has(id))
-        problems.push(
-          `mzizi-tokens-globals.css (${mode}) has --${id}-text, which no family serves`,
-        );
-  if (problems.length)
-    throw new Error(
-      `extract: the -text pair disagrees with the registry:\n  ${problems.join("\n  ")}`,
-    );
-  return out;
 }
 
 /** Binary file extensions a registry item may ship, and their MIME types. */
@@ -554,7 +528,7 @@ async function main() {
     },
     samples: sampleData,
     brand: {
-      ...withTextOnBase(),
+      ...(await withTextOnBase()),
       backgroundColors,
       brandMeta,
       ecosystem,

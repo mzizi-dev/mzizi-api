@@ -31,6 +31,10 @@ Refs #72.
 - **Fixed:** `serde_json` is 1.0.157 (was 1.0.154) and `url` is 2.5.9 (was 2.5.8). In the old versions, input built for the purpose could overflow the stack and end the request ([RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650), [RUSTSEC-2026-0592](https://rustsec.org/advisories/RUSTSEC-2026-0592)); [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649) and [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659) are cleared too. `cargo audit` reports no vulnerability. No answer changes.
 - **Added:** a pull request can no longer add a package with a known high or critical flaw (`dependencies / new dependencies`), and security checks at commit time: `.pre-commit-config.yaml` calls the hooks that all Mzizi repos share. `pre-commit install` turns them on in a clone. They stop a secret or a new Semgrep finding before it is committed.
 
+### Fixed — verify the complete brand stylesheet (#80)
+
+The gateway checks the registry renderer’s complete, canonically formatted stylesheet and rejects duplicate family names before deriving the text pairs. The current /v1/brand response is unchanged.
+
 ### Changed — the API serves registry 4.85.0 (2026-12-29)
 
 Refs mzizi-dev/mzizi-registry#943 and mzizi-dev/mzizi-registry#948. In dark, a card is `#1E1D1A`, a menu and a quiet button are `#2E2C29`, and a border is `#393734`, in `/v1/brand` and in every token file. The phone page edge, `--space-page-x`, is 21px (it was 17px), and `site-mineral-strip` makes 6px of room for itself. There are still 734 components.
