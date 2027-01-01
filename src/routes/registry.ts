@@ -48,6 +48,7 @@ export function registerRegistry(v1: Hono) {
   v1.get("/ui", (c) => {
     const params = new URL(c.req.url).searchParams;
     const node = positiveInt(params.get("node"));
+    const family = params.get("family")?.trim() || undefined;
     const owner = params.get("owner")?.trim() || undefined;
     const collection = params.get("collection")?.trim() || undefined;
     const type = params.get("type")?.trim() || undefined;
@@ -55,7 +56,9 @@ export function registerRegistry(v1: Hono) {
     const offset = positiveInt(params.get("offset")) ?? 0;
 
     const matched = components.filter((item) => {
-      if (node !== undefined && item.node !== node) return false;
+      if (node !== undefined && item.node !== node && item.formerNode !== node)
+        return false;
+      if (family !== undefined && item.family !== family) return false;
       if (owner !== undefined && item.meta?.owner !== owner) return false;
       if (collection !== undefined && item.meta?.collection !== collection)
         return false;
@@ -76,6 +79,7 @@ export function registerRegistry(v1: Hono) {
       registryDependencies: item.registryDependencies,
       node: item.node,
       nodeLabel: item.nodeLabel,
+      family: item.family,
       owner: item.meta?.owner,
       collection: item.meta?.collection,
     }));
@@ -97,6 +101,7 @@ export function registerRegistry(v1: Hono) {
             owner: owner ?? null,
             collection: collection ?? null,
             type: type ?? null,
+            ...(family ? { family } : {}),
           },
         },
       },

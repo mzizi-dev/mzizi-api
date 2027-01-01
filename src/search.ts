@@ -2,8 +2,10 @@
  * `/v1/search` over the bundled registry index — mzizi-registry's
  * app/api/v1/search/route.ts (mzizi-registry#373): `q` is a case-insensitive
  * substring of a component's name or description, `node` its node on the
- * helix, `category` one of its `categories`; they combine (AND). `?layer=` is a
- * deprecated alias of `?node=`.
+ * helix, `family` what it is for, `category` one of its `categories`; they
+ * combine (AND). `?layer=` is a deprecated alias of `?node=`. A node that holds no
+ * parts any more (9, 10, 11 and 13 since registry version 5) answers with the ones
+ * it held.
  *
  * Pure: it takes the items and the query string, so scripts/extract.ts can run
  * it against the registry's own handler at build time and fail the build if
@@ -20,6 +22,8 @@ export interface SearchableItem {
   categories?: string[];
   node?: number;
   nodeLabel?: string;
+  family?: string;
+  formerNode?: number;
 }
 
 export interface SearchHit {
@@ -30,6 +34,7 @@ export interface SearchHit {
   categories?: string[];
   node?: number;
   nodeLabel?: string;
+  family?: string;
 }
 
 /** The registry handler's `LAYER_DEPRECATION`. */
@@ -47,6 +52,8 @@ export type SearchAnswer =
           query: string | null;
           node: string | null;
           category: string | null;
+          /** Present only when `?family=` was given. */
+          family?: string;
           deprecation?: string;
         };
       };
@@ -68,8 +75,11 @@ export function searchComponents<T extends SearchableItem>(
   });
 }
 
+/** On the node now, or in it until it was retired. */
 const onNode = (c: SearchableItem, node: string) =>
-  typeof c.node === "number" && String(c.node) === node;
+  [c.node, c.formerNode].some(
+    (n) => typeof n === "number" && String(n) === node,
+  );
 const inCategory = (c: SearchableItem, category: string) =>
   (c.categories ?? []).includes(category);
 
@@ -84,11 +94,13 @@ export function search(
   const node = nodeParam ?? layerParam;
   const viaLayer = nodeParam === null && layerParam !== null;
   const category = params.get("category")?.trim() || null;
+  const family = params.get("family")?.trim() || null;
 
   let results: SearchableItem[];
   if (q) results = searchComponents(items, q);
   else if (node) results = items.filter((c) => onNode(c, node));
   else if (category) results = items.filter((c) => inCategory(c, category));
+  else if (family) results = [...items];
   else
     return {
       status: 400,
@@ -98,6 +110,7 @@ export function search(
 
   if (node) results = results.filter((c) => onNode(c, node));
   if (category) results = results.filter((c) => inCategory(c, category));
+  if (family) results = results.filter((c) => c.family === family);
 
   const data = results.map((c) => ({
     name: c.name,
@@ -107,6 +120,7 @@ export function search(
     categories: c.categories,
     node: c.node,
     nodeLabel: c.nodeLabel,
+    family: c.family,
   }));
   return {
     status: 200,
@@ -117,6 +131,7 @@ export function search(
         query: q || null,
         node,
         category,
+        ...(family ? { family } : {}),
         ...(viaLayer ? { deprecation: LAYER_DEPRECATION } : {}),
       },
     },

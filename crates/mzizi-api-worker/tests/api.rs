@@ -3,6 +3,8 @@
 //! a broken build or a routing regression without the network. Requires
 //! `npm run build:data` first.
 
+use mzizi_api_types::RegistryItem;
+use mzizi_api_worker::search::{SearchAnswer, search};
 use mzizi_api_worker::{Clock, Reply, data, handle};
 use serde_json::{Value, json};
 
@@ -162,17 +164,21 @@ fn serves_a_roots_brand_components_rust_naming_its_crate() {
 }
 
 #[test]
-fn names_the_crate_by_node_directory() {
-    let mut crates = std::collections::HashMap::new();
+fn names_the_crate_that_compiles_each_part() {
+    // By part, not by directory: a part keeps its crate when it changes node.
+    for (name, krate) in [
+        ("button", "mzizi-ui"),
+        ("mzizi-success-screen", "mzizi-brand"),
+        ("mzizi-bottom-nav", "mzizi-shell"),
+    ] {
+        let res = get(&format!("/v1/rs/{name}"));
+        assert_eq!(res.status, 200, "{name}");
+        assert_eq!(body(&res)["crate"]["name"], krate, "{name}");
+    }
     for c in data::components().iter().filter(|c| c.rs_path.is_some()) {
         let res = get(&format!("/v1/rs/{}", c.name));
         assert_eq!(res.status, 200, "{}", c.name);
-        let dir = c.rs_path.as_deref().unwrap().rsplit('/').nth(1).unwrap();
-        crates.insert(dir.to_owned(), body(&res)["crate"]["name"].clone());
     }
-    assert_eq!(crates["n2-primitives"], "mzizi-ui");
-    assert_eq!(crates["n3-brand"], "mzizi-brand");
-    assert_eq!(crates["n7-shell"], "mzizi-shell");
 }
 
 #[test]
@@ -199,10 +205,9 @@ fn serves_a_components_pure_astro() {
     let b = body(&res);
     assert_eq!(b["target"], "astro");
     assert_eq!(b["type"], "registry:astro");
-    assert_eq!(
-        b["files"][0]["path"],
-        "components/registry/n6-pages/app-data-table.astro"
-    );
+    let path = b["files"][0]["path"].as_str().unwrap();
+    assert!(path.starts_with("components/registry/n"), "{path}");
+    assert!(path.ends_with("/app-data-table.astro"), "{path}");
     assert_eq!(
         b["files"][0]["target"],
         "src/components/mzizi/app-data-table.astro"
@@ -383,8 +388,13 @@ fn searches_names_and_descriptions_case_insensitively() {
         .iter()
         .find(|d| d["name"] == "button")
         .unwrap();
+    // `family` comes with registry version 5.
+    let fields: Vec<&str> = keys(button)
+        .into_iter()
+        .filter(|k| *k != "family")
+        .collect();
     assert_eq!(
-        keys(button),
+        fields,
         [
             "name",
             "type",
@@ -469,6 +479,62 @@ fn filters_on_node_and_categories_combined() {
     assert_eq!(both["meta"]["query"], "a");
     assert_eq!(both["meta"]["node"], "2");
     assert_eq!(both["meta"]["category"], category.as_str());
+}
+
+#[test]
+fn a_retired_nodes_parts_and_a_family_are_found_wherever_they_are_now() {
+    let item = |name: &str, node: i64, former: Option<i64>, family: Option<&str>| {
+        serde_json::from_value::<RegistryItem>(json!({
+            "name": name, "node": node, "formerNode": former, "family": family,
+        }))
+        .unwrap()
+    };
+    let items = [
+        item("profile", 3, Some(13), Some("account")),
+        item("sign-in", 6, None, Some("account")),
+        item("invoice", 3, None, Some("commerce")),
+        item("older", 3, None, None),
+    ];
+    let names = |q, node, family| match search(&items, q, node, None, None, family) {
+        SearchAnswer::Found { body, .. } => {
+            body.data.into_iter().map(|d| d.name).collect::<Vec<_>>()
+        }
+        SearchAnswer::Missing(e) => panic!("{}", e.error),
+    };
+    assert_eq!(names(None, Some("13"), None), ["profile"]);
+    assert_eq!(
+        names(None, Some("3"), None),
+        ["profile", "invoice", "older"]
+    );
+    assert_eq!(names(None, None, Some("account")), ["profile", "sign-in"]);
+    assert_eq!(names(None, Some("3"), Some("account")), ["profile"]);
+    assert_eq!(names(Some("in"), None, Some("commerce")), ["invoice"]);
+    assert!(names(None, None, Some("nope")).is_empty());
+}
+
+#[test]
+fn the_index_lists_a_retired_node_and_a_family() {
+    let listed = |query: &str| {
+        let b = body(&get(&format!("/v1/ui?{query}")));
+        b["items"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|i| i["name"].as_str().unwrap().to_owned())
+            .collect::<Vec<_>>()
+    };
+    for node in [9, 13] {
+        assert!(!listed(&format!("node={node}")).is_empty(), "node {node}");
+    }
+    let want: Vec<String> = data::components()
+        .iter()
+        .filter(|c| c.family.as_deref() == Some("commerce"))
+        .map(|c| c.name.clone())
+        .collect();
+    assert_eq!(listed("family=commerce"), want);
+    let filters = |query: &str| body(&get(&format!("/v1/ui?{query}")))["meta"]["filters"].clone();
+    assert_eq!(filters("family=commerce")["family"], "commerce");
+    assert!(filters("node=2").get("family").is_none());
 }
 
 #[test]

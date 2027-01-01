@@ -138,6 +138,8 @@ fn main() {
                 "registryDependencies",
                 "node",
                 "nodeLabel",
+                "family",
+                "formerNode",
                 "rsPath",
             ] {
                 if let Some(v) = item.get(k) {

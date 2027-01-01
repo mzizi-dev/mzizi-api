@@ -59,6 +59,12 @@ pub struct RegistryItem {
     pub node: Option<Number>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub node_label: Option<String>,
+    /// What the item is for (mzizi-registry lib/component-families.json), from version 5.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub family: Option<String>,
+    /// The node it was in, when that node holds no parts any more. Filters only, never served.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub former_node: Option<Number>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub css_vars: Option<Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

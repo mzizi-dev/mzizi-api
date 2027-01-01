@@ -7,7 +7,6 @@ use mzizi_api_types::{
     REGISTRY_ITEM_SCHEMA, REGISTRY_SCHEMA, RegistryItem, RegistryItemBody, RsBody, RsFile,
     StatsBody, UiFilters, UiIndex, UiIndexItem, UiIndexMeta,
 };
-use serde_json::Number;
 
 use crate::app::Ctx;
 use crate::data::{self, SourceKind};
@@ -48,6 +47,7 @@ fn slice<T>(items: &[T], start: f64, end: Option<f64>) -> &[T] {
 
 pub fn ui_index(c: &Ctx) -> Reply {
     let node = positive_int(c.query("node").as_deref());
+    let family = trimmed(c.query("family").as_deref());
     let owner = trimmed(c.query("owner").as_deref());
     let collection = trimmed(c.query("collection").as_deref());
     let kind = trimmed(c.query("type").as_deref());
@@ -58,7 +58,14 @@ pub fn ui_index(c: &Ctx) -> Reply {
     let matched: Vec<&RegistryItem> = all
         .iter()
         .filter(|item| {
-            node.is_none_or(|n| item.node.as_ref().and_then(Number::as_f64) == Some(n))
+            node.is_none_or(|n| {
+                [&item.node, &item.former_node]
+                    .into_iter()
+                    .flatten()
+                    .any(|on| on.as_f64() == Some(n))
+            }) && family
+                .as_ref()
+                .is_none_or(|f| item.family.as_ref() == Some(f))
                 && owner
                     .as_ref()
                     .is_none_or(|o| meta_of(item).and_then(|m| m.owner.as_ref()) == Some(o))
@@ -81,6 +88,7 @@ pub fn ui_index(c: &Ctx) -> Reply {
             registry_dependencies: item.registry_dependencies.clone(),
             node: item.node.clone(),
             node_label: item.node_label.clone(),
+            family: item.family.clone(),
             owner: meta_of(item).and_then(|m| m.owner.clone()),
             collection: meta_of(item).and_then(|m| m.collection.clone()),
         })
@@ -100,6 +108,7 @@ pub fn ui_index(c: &Ctx) -> Reply {
                 owner,
                 collection,
                 kind,
+                family,
             },
         },
         items,
@@ -138,11 +147,12 @@ pub fn ui_versions(_: &Ctx) -> Reply {
 
 /// app/api/v1/search/route.ts.
 pub fn search_route(c: &Ctx) -> Reply {
-    let (q, node, layer, category) = (
+    let (q, node, layer, category, family) = (
         c.query("q"),
         c.query("node"),
         c.query("layer"),
         c.query("category"),
+        c.query("family"),
     );
     match search(
         data::components(),
@@ -150,6 +160,7 @@ pub fn search_route(c: &Ctx) -> Reply {
         node.as_deref(),
         layer.as_deref(),
         category.as_deref(),
+        family.as_deref(),
     ) {
         SearchAnswer::Found { body, deprecated } => {
             let mut headers = CACHE_5M.to_vec();
