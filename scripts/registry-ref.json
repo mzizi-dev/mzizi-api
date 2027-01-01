@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/mzizi-dev/mzizi-registry",
-  "ref": "530af3d725dbf8f29cee738a21b2dfc51f265772",
-  "pinned": "2026-12-29",
-  "note": "mzizi-registry v4.85.0 (the merge of #944): dark cards, menus and buttons that stand apart from the page, the 21px page edge on a phone, and the mineral strip that makes its own room; previous pin was d8862ab (#945, v4.84.0)"
+  "ref": "9d6edd8ed72cde20ba314d9123c3534cbdc9a164",
+  "pinned": "2027-01-01",
+  "note": "mzizi-registry v4.87.0 (the merge of #966): an amount field that takes cents, seven components more for maps and for when the device is offline, and the task parts; previous pin was 530af3d (#944, v4.85.0)"
 }
