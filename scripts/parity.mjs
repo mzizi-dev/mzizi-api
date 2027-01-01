@@ -140,7 +140,6 @@ const REG_4870_ENTRIES = {
   ...expectFor(REG_4870, [
     "/api/v1",
     "/api/v1/architecture",
-    "/api/v1/brand",
     "/api/v1/changelog",
     "/api/v1/search?layer=2",
     "/api/v1/search?q=x",
@@ -151,7 +150,6 @@ const REG_4870_ENTRIES = {
     "/v1/architecture/nodes/2",
     "/v1/architecture/nodes/3",
     "/v1/architecture/nodes/5",
-    "/v1/brand",
     "/v1/changelog",
     "/v1/rs/mzizi-tokens-rust",
     "/v1/search?category=primitives",
@@ -159,6 +157,7 @@ const REG_4870_ENTRIES = {
     "/v1/search?layer=3&node=2",
     "/v1/search?node=2",
     "/v1/search?q=button",
+    "/v1/search?q=button&node=2&category=primitives",
     "/v1/stats",
     "/v1/stats?days=500",
     "/v1/stats?days=7",
@@ -172,7 +171,6 @@ const REG_4870_ENTRIES = {
     "/v1/ui/map-page",
     "/v1/ui/map-view",
     "/v1/ui/money",
-    "/v1/ui/mzizi-chat-message",
     "/v1/ui/mzizi-media",
     "/v1/ui/mzizi-task-item",
     "/v1/ui/mzizi-task-state",
@@ -211,7 +209,7 @@ const REG_4870_ENTRIES = {
   ]),
   // The chat message has a Rust build since v4.86.0: 404 before, 200 now.
   "GET /v1/rs/mzizi-chat-message": {
-    allow: ["status", "body"],
+    allow: ["status", "header:cache-control", "body"],
     why: REG_4870,
   },
 };
