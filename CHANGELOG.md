@@ -24,6 +24,13 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Added — parts by family, and old node numbers keep answering (2027-01-01)
+
+Refs mzizi-dev/mzizi-registry#974. For registry version 5, which gives every part a family and keeps them all in nodes 1 to 8.
+
+- **Added:** `?family=commerce` on `/v1/ui` and `/v1/search`, alone or with the other filters, and `family` on each item they list. A registry pinned before version 5 has no families, so until the pin moves the filter finds nothing and no answer changes.
+- **Added:** `?node=9`, `10`, `11` and `13` go on listing the parts those nodes held, wherever they are now.
+
 ### Changed — the API serves registry 4.87.0 (2027-01-01)
 
 Refs mzizi-dev/mzizi-registry#956.

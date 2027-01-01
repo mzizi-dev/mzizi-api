@@ -6,6 +6,7 @@
 import { describe, expect, it } from "vite-plus/test";
 import app from "../src/index";
 import { components } from "../src/data";
+import { search } from "../src/search";
 
 const get = (path: string, init?: RequestInit) => app.request(path, init);
 
@@ -122,17 +123,19 @@ describe("registry", () => {
     expect(body.files[0].content.length).toBeGreaterThan(0);
   });
 
-  it("names the crate by node directory, not mzizi-ui for everything", async () => {
-    const crates = new Map<string, string>();
-    for (const c of components.filter((c) => c.rsPath)) {
-      const res = await get(`/v1/rs/${c.name}`);
+  it("names the crate that compiles each part, not mzizi-ui for everything", async () => {
+    // By part, not by directory: a part keeps its crate when it changes node.
+    for (const [name, crate] of [
+      ["button", "mzizi-ui"],
+      ["mzizi-success-screen", "mzizi-brand"],
+      ["mzizi-bottom-nav", "mzizi-shell"],
+    ] as const) {
+      const res = await get(`/v1/rs/${name}`);
       expect(res.status).toBe(200);
-      const body = (await res.json()) as RsItem;
-      crates.set(c.rsPath!.split("/").at(-2)!, body.crate.name);
+      expect(((await res.json()) as RsItem).crate.name, name).toBe(crate);
     }
-    expect(crates.get("n2-primitives")).toBe("mzizi-ui");
-    expect(crates.get("n3-brand")).toBe("mzizi-brand");
-    expect(crates.get("n7-shell")).toBe("mzizi-shell");
+    for (const c of components.filter((c) => c.rsPath))
+      expect((await get(`/v1/rs/${c.name}`)).status, c.name).toBe(200);
   });
 
   it("404s /v1/rs for a component with no Rust source", async () => {
@@ -168,8 +171,8 @@ describe("/v1/astro (mzizi-registry#397)", () => {
     const body = (await res.json()) as AstroItem;
     expect(body.target).toBe("astro");
     expect(body.type).toBe("registry:astro");
-    expect(body.files[0].path).toBe(
-      "components/registry/n6-pages/app-data-table.astro",
+    expect(body.files[0].path).toMatch(
+      /^components\/registry\/n\d+-[a-z]+\/app-data-table\.astro$/,
     );
     expect(body.files[0].target).toBe(
       "src/components/mzizi/app-data-table.astro",
@@ -324,7 +327,8 @@ describe("file-backed routes", () => {
     expect(names).toEqual(expected);
     // Each hit carries the fields registry items have.
     const button = body.data.find((d) => d.name === "button");
-    expect(Object.keys(button!)).toEqual([
+    // `family` comes with registry version 5.
+    expect(Object.keys(button!).filter((k) => k !== "family")).toEqual([
       "name",
       "type",
       "title",
@@ -415,6 +419,53 @@ describe("file-backed routes", () => {
     };
     expect(both.data).toEqual(node.data);
     expect(both.meta).not.toHaveProperty("deprecation");
+  });
+
+  it("finds a retired node's parts, and a family, wherever they are now", () => {
+    const items = [
+      { name: "profile", node: 3, formerNode: 13, family: "account" },
+      { name: "sign-in", node: 6, family: "account" },
+      { name: "invoice", node: 3, family: "commerce" },
+      { name: "older", node: 3 },
+    ];
+    const ask = (query: string) => {
+      const answer = search(items, new URLSearchParams(query));
+      if (answer.status !== 200) throw new Error(`${query}: ${answer.status}`);
+      return answer.body;
+    };
+    const names = (query: string) => ask(query).data.map((d) => d.name);
+    expect(names("node=13")).toEqual(["profile"]);
+    expect(names("node=3")).toEqual(["profile", "invoice", "older"]);
+    expect(names("family=account")).toEqual(["profile", "sign-in"]);
+    expect(names("family=account&node=3")).toEqual(["profile"]);
+    expect(names("q=in&family=commerce")).toEqual(["invoice"]);
+    expect(names("family=nope")).toEqual([]);
+    expect(ask("family=account").meta).toMatchObject({ family: "account" });
+    expect(ask("node=3").meta).not.toHaveProperty("family");
+    expect(ask("node=13").data[0]).not.toHaveProperty("formerNode");
+  });
+
+  it("lists a family and a retired node on /v1/ui", async () => {
+    const list = async (query: string) =>
+      (await (await get(`/v1/ui?${query}`)).json()) as {
+        items: Array<{ name: string }>;
+        meta: { filters: Record<string, unknown> };
+      };
+    for (const node of [9, 13]) {
+      const want = components.filter(
+        (c) => c.node === node || c.formerNode === node,
+      );
+      expect(want.length, `node ${node}`).toBeGreaterThan(0);
+      expect((await list(`node=${node}`)).items.map((i) => i.name)).toEqual(
+        want.map((c) => c.name),
+      );
+    }
+    const commerce = await list("family=commerce");
+    expect(commerce.items.map((i) => i.name)).toEqual(
+      components.filter((c) => c.family === "commerce").map((c) => c.name),
+    );
+    expect(commerce.meta.filters).toHaveProperty("family", "commerce");
+    expect((await list("node=2")).meta.filters).not.toHaveProperty("family");
   });
 
   it("serves an AI instruction set by name and by target", async () => {

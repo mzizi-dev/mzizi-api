@@ -38,6 +38,9 @@ pub struct UiIndexItem {
     pub node: Option<Number>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub node_label: Option<String>,
+    /// What the item is for, such as `commerce`. From registry version 5.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub family: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub owner: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -68,6 +71,9 @@ pub struct UiFilters {
     pub collection: Option<String>,
     #[serde(rename = "type")]
     pub kind: Option<String>,
+    /// Present only when `?family=` was given.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub family: Option<String>,
 }
 
 /// `/v1/ui/{name}`: one installable registry item. A component carries
@@ -210,7 +216,7 @@ pub struct AstroBody {
     pub description: Option<String>,
 }
 
-/// `/v1/search`: components matching `q`, `node` and `category`.
+/// `/v1/search`: components matching `q`, `node`, `family` and `category`.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct SearchBody {
     pub data: Vec<SearchHit>,
@@ -234,6 +240,8 @@ pub struct SearchHit {
     pub node: Option<Number>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub node_label: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub family: Option<String>,
 }
 
 /// `/v1/search` `meta`. `node` is the query string's value, as given.
@@ -243,6 +251,9 @@ pub struct SearchMeta {
     pub query: Option<String>,
     pub node: Option<String>,
     pub category: Option<String>,
+    /// Present only when `?family=` was given.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub family: Option<String>,
     /// Present only when `?layer=` (the deprecated alias of `?node=`) was used.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub deprecation: Option<String>,

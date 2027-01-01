@@ -70,7 +70,7 @@ base paths answer: `/v1/...` (canonical) and `/api/v1/...`.
 | `GET /v1/rs/{name}`                                                                                                                        | The Rust (`.rs`) source, where one exists                                             |
 | `GET /v1/astro`                                                                                                                            | Every name with an Astro implementation                                               |
 | `GET /v1/astro/{name}`                                                                                                                     | The pure `.astro` (or framework-free `.ts`) document `mz add --target astro` installs |
-| `GET /v1/search` (`q`, `node`, `category`; `layer` is a deprecated alias of `node`)                                                        | `registry.json`                                                                       |
+| `GET /v1/search` (`q`, `node`, `family`, `category`; `layer` is a deprecated alias of `node`)                                              | `registry.json`                                                                       |
 | `GET /v1/brand`                                                                                                                            | `lib/tokens`: 21 colour families, and the rest                                        |
 | `GET /v1/brand/marks/{brand}-{theme}.png`                                                                                                  | The pictures of `app-brand-mark`                                                      |
 | `GET /v1/architecture` · `/v1/architecture/nodes/{n}`                                                                                      | The DNA double helix: 8 nodes, 4 rungs, 6 strands                                     |
@@ -159,11 +159,11 @@ The registry's own handlers now serve them from files too
 ([mzizi-registry#373](https://github.com/mzizi-dev/mzizi-registry/pull/373)),
 so this Worker ports the handlers at the pin:
 
-| Route                        | Reader (mzizi-registry `lib/db`)                                                | Answer                                                                                                                                                          |
-| ---------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/v1/ui/{name}/docs`         | `getComponentWithDocs`: the docs row and demo flag from the item's `meta` block | `name`, `description`, `node`, `nodeLabel`, `owner`, `collection`, `docs`, `demo`; `404` for an unknown name                                                    |
-| `/v1/search`                 | `searchComponents`, then `node` and `categories` filters                        | `{ data, meta: { total, query, node, category } }`, each hit `name`, `type`, `title`, `description`, `categories`, `node`, `nodeLabel`; `400` with no parameter |
-| `/v1/ai/instructions/{name}` | `getAiInstruction`, then `getAiInstructionByTarget`                             | The whole doctrine row, by name or by target; `404` for neither                                                                                                 |
+| Route                        | Reader (mzizi-registry `lib/db`)                                                | Answer                                                                                                                                                                    |
+| ---------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/v1/ui/{name}/docs`         | `getComponentWithDocs`: the docs row and demo flag from the item's `meta` block | `name`, `description`, `node`, `nodeLabel`, `owner`, `collection`, `docs`, `demo`; `404` for an unknown name                                                              |
+| `/v1/search`                 | `searchComponents`, then `node`, `family` and `categories` filters              | `{ data, meta: { total, query, node, category } }`, each hit `name`, `type`, `title`, `description`, `categories`, `node`, `nodeLabel`, `family`; `400` with no parameter |
+| `/v1/ai/instructions/{name}` | `getAiInstruction`, then `getAiInstructionByTarget`                             | The whole doctrine row, by name or by target; `404` for neither                                                                                                           |
 
 `build-data` stores what the first and third need (`src/data/component-docs.json`,
 `src/data/ai-instruction-index.json`). Search is computed per request, so it runs

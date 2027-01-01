@@ -87,7 +87,7 @@ import { GET as docsHandler } from "./registry-handlers/ui-docs";
 import { GET as versionsHandler } from "./registry-handlers/ui-versions";
 import { GET as aiInstructionHandler } from "./registry-handlers/ai-instruction";
 import { GET as rsHandler } from "./registry-handlers/rs";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { search, type SearchableItem } from "../src/search";
 import {
@@ -131,7 +131,11 @@ const segment = (name: string) => ({ params: Promise.resolve({ name }) });
  * Fails the build if src/search.ts and the registry's search handler ever
  * disagree: status, body, and the `Deprecation` header `?layer=` adds.
  */
-async function checkSearch(items: SearchableItem[]): Promise<number> {
+async function checkSearch(all: SearchableItem[]): Promise<number> {
+  // The handler knows neither families nor retired nodes, so it is held to the rest.
+  const items = all.map(
+    ({ family: _family, formerNode: _formerNode, ...item }) => item,
+  );
   const words = new Set<string>(["", "   ", "button", "BUTTON", " card "]);
   for (const c of items) {
     words.add(c.name);
@@ -377,7 +381,41 @@ interface BinaryFile {
   mime: string;
 }
 
+/**
+ * What each item is for, and the node it was in before version 5.
+ *
+ * From version 5 the registry gives every item a family and keeps all of them in
+ * nodes 1 to 8; `lib/retired-nodes.json` lists what nodes 9, 10, 11 and 13 held, so
+ * an old `?node=13` still answers. A registry pinned before that has neither file.
+ */
+function readPlaces(registryRoot: string) {
+  const read = <T>(file: string, otherwise: T): T => {
+    const path = join(registryRoot, "lib", file);
+    return existsSync(path)
+      ? (JSON.parse(readFileSync(path, "utf8")) as T)
+      : otherwise;
+  };
+  const places = new Map<string, { family?: string; formerNode?: number }>();
+  const note = (name: string, more: { family?: string; formerNode?: number }) =>
+    places.set(name, { ...places.get(name), ...more });
+  const families = read<{
+    families: { id: string; components: string[] }[];
+    upcoming?: Record<string, string>;
+  }>("component-families.json", { families: [] });
+  for (const [name, family] of Object.entries(families.upcoming ?? {}))
+    note(name, { family });
+  for (const family of families.families)
+    for (const name of family.components) note(name, { family: family.id });
+  const retired = read<Record<string, string[]>>("retired-nodes.json", {});
+  for (const [node, names] of Object.entries(retired))
+    for (const name of names) note(name, { formerNode: Number(node) });
+  return places;
+}
+
 async function main() {
+  const registryRoot = process.argv[3];
+  if (!registryRoot) throw new Error("extract: registry checkout path missing");
+  const places = readPlaces(registryRoot);
   const components = readComponents().map((c) => {
     // `sources`/`sourcePath` are the on-disk index; no route serves them except
     // `sources.rs` (the Rust file path on /v1/rs/{name}), kept below.
@@ -391,6 +429,7 @@ async function main() {
     };
     return {
       ...item,
+      ...places.get(item.name),
       ...(sources?.rs
         ? { rsPath: sources.rs, rsCrate: crateFor(sources.rs) }
         : {}),
@@ -412,8 +451,6 @@ async function main() {
   // checkout and shipped as base64 with its MIME type, the way /v1/astro ships
   // `./assets/` imports. Anything else with no source still 404s as before.
   const binary: Record<string, BinaryFile[]> = {};
-  const registryRoot = process.argv[3];
-  if (!registryRoot) throw new Error("extract: registry checkout path missing");
   for (const c of components) {
     if (sources[c.name]?.primary != null) continue;
     const declared = (c.files ?? []) as Array<{

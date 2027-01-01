@@ -37,6 +37,10 @@ export interface RegistryItem {
   meta?: { owner?: string; collection?: string } & Record<string, unknown>;
   node?: number;
   nodeLabel?: string;
+  /** What the item is for (mzizi-registry lib/component-families.json), from version 5. */
+  family?: string;
+  /** The node it was in, when that node holds no parts any more. Filters only, never served. */
+  formerNode?: number;
   cssVars?: Loose;
   css?: Loose;
   style?: Loose;
