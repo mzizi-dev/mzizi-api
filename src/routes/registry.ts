@@ -142,7 +142,9 @@ export function registerRegistry(v1: Hono) {
       component.cssVars ||
       component.css ||
       component.type === "registry:base" ||
-      component.type === "registry:style",
+      component.type === "registry:style" ||
+      // A set (`mz add profile`) is only the list of its parts.
+      component.categories?.includes("sets"),
     );
     if (isDataItem && !component.files?.length) {
       return json(
@@ -223,6 +225,17 @@ export function registerRegistry(v1: Hono) {
       ...(file.target ? { target: file.target } : {}),
       content: source,
     }));
+    // The pictures a React source imports (`./assets/<file>`), to install beside
+    // it. They are the ones its Astro build carries.
+    const pictures = source.includes('"./assets/')
+      ? (readAstro(component.name)?.files ?? []).flatMap((f) => {
+          const file = f.path.split("/").pop() ?? "";
+          return f.encoding === "base64" &&
+            source.includes(`"./assets/${file}"`)
+            ? [{ ...f, target: `components/ui/assets/${file}` }]
+            : [];
+        })
+      : [];
 
     return json(
       {
@@ -236,7 +249,7 @@ export function registerRegistry(v1: Hono) {
         docs: component.docs,
         dependencies: component.dependencies,
         registryDependencies: component.registryDependencies,
-        files,
+        files: [...files, ...pictures],
       },
       200,
       CORS_CACHE,

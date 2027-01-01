@@ -969,6 +969,19 @@ fn ships_a_binary_only_items_files_as_base64() {
 }
 
 #[test]
+fn a_react_part_ships_the_pictures_it_imports_beside_it() {
+    let b = body(&get("/v1/ui/app-brand-mark"));
+    let files = b["files"].as_array().unwrap();
+    let source = files[0]["content"].as_str().unwrap();
+    assert_eq!(files.len(), 1 + source.matches("\"./assets/").count());
+    for f in &files[1..] {
+        assert_eq!(f["encoding"], "base64");
+        let file = f["path"].as_str().unwrap().rsplit('/').next().unwrap();
+        assert_eq!(f["target"], format!("components/ui/assets/{file}"));
+    }
+}
+
+#[test]
 fn serves_each_brands_mark_as_a_picture() {
     for brand in ["nyuchi", "mukoko", "kweli", "bundu", "bundu-family"] {
         for theme in ["light", "dark"] {
