@@ -129,53 +129,52 @@ const HEADERS_COMPARED =
 // 404-message entry (`GET /v1/rs/*`) were pruned once production served them
 // (they are in #100 and #76). A trailing `/*` key still matches every path
 // under that prefix.
-// Production serves registry d8862ab (v4.84.0), so the entries that bridged earlier pins were pruned
+// Production serves registry 530af3d (v4.85.0), so the entries that bridged earlier pins were pruned
 // (they are in the pull requests that moved each pin).
 const expectFor = (why, paths) =>
   Object.fromEntries(paths.map((p) => [`GET ${p}`, { allow: ["body"], why }]));
-// Pin d8862ab to the v4.85.0 merge. Remove these entries once production serves the pin.
-const REG_4850_ENTRIES = expectFor(
-  "mzizi-registry v4.85.0: the dark card, menu, button and border colours, the 21px page edge on a phone, the mineral strip's own room, and the changelog. Production still serves d8862ab.",
-  [
+// Pin 530af3d to the v4.87.0 merge. Remove these entries once production serves the pin.
+const REG_4870 =
+  "mzizi-registry v4.86.0 and v4.87.0: the amount fields, seven components more (maps, and when the device is offline), the task parts, the tokens, and the changelog. Production still serves 530af3d.";
+const REG_4870_ENTRIES = {
+  ...expectFor(REG_4870, [
     "/api/v1",
-    "/api/v1/brand",
+    "/api/v1/architecture",
     "/api/v1/changelog",
-    "/api/v1/docs",
+    "/api/v1/search?layer=2",
+    "/api/v1/search?q=x",
     "/api/v1/stats",
+    "/api/v1/ui?node=3",
     "/v1",
-    "/v1/brand",
+    "/v1/architecture",
+    "/v1/architecture/nodes/2",
+    "/v1/architecture/nodes/3",
+    "/v1/architecture/nodes/5",
     "/v1/changelog",
-    "/v1/docs",
-    "/v1/rs/mzizi-bottom-nav",
-    "/v1/rs/mzizi-footer",
-    "/v1/rs/mzizi-toast-provider",
     "/v1/rs/mzizi-tokens-rust",
+    "/v1/search?category=primitives",
+    "/v1/search?layer=2",
+    "/v1/search?layer=3&node=2",
+    "/v1/search?node=2",
+    "/v1/search?q=button",
+    "/v1/search?q=button&node=2&category=primitives",
     "/v1/stats",
     "/v1/stats?days=500",
     "/v1/stats?days=7",
     "/v1/stats?days=abc",
-    "/v1/ui/alert-dialog",
-    "/v1/ui/app-account-menu",
-    "/v1/ui/app-confirm-action",
-    "/v1/ui/app-data-table",
-    "/v1/ui/app-shell",
-    "/v1/ui/app-toolbar-menu",
-    "/v1/ui/app-workspace-switcher",
-    "/v1/ui/assignee-picker",
-    "/v1/ui/autocomplete",
-    "/v1/ui/dialog",
-    "/v1/ui/mention-input",
-    "/v1/ui/mzizi-bottom-nav",
-    "/v1/ui/mzizi-create-page",
-    "/v1/ui/mzizi-detail-layout",
-    "/v1/ui/mzizi-detail-page",
-    "/v1/ui/mzizi-feed-page",
-    "/v1/ui/mzizi-footer",
-    "/v1/ui/mzizi-header",
+    "/v1/ui",
+    "/v1/ui/app-nav",
+    "/v1/ui/chapter-reader",
+    "/v1/ui/currency-input",
+    "/v1/ui/discover-breadcrumb",
+    "/v1/ui/discover-meta",
+    "/v1/ui/map-page",
+    "/v1/ui/map-view",
+    "/v1/ui/money",
     "/v1/ui/mzizi-media",
-    "/v1/ui/mzizi-page",
-    "/v1/ui/mzizi-toast-provider",
-    "/v1/ui/mzizi-tokens",
+    "/v1/ui/mzizi-task-item",
+    "/v1/ui/mzizi-task-state",
+    "/v1/ui/mzizi-theme-provider",
     "/v1/ui/mzizi-tokens-arkts",
     "/v1/ui/mzizi-tokens-globals",
     "/v1/ui/mzizi-tokens-kotlin",
@@ -184,13 +183,38 @@ const REG_4850_ENTRIES = expectFor(
     "/v1/ui/mzizi-tokens-rust",
     "/v1/ui/mzizi-tokens-swift",
     "/v1/ui/mzizi-tokens-typescript",
-    "/v1/ui/site-mineral-strip",
-    "/v1/ui/toaster",
-    "/v1/ui/ui-variants",
-  ],
-);
+    "/v1/ui/send-money-flow",
+    "/v1/ui/site-breadcrumb",
+    "/v1/ui/split-bill",
+    "/v1/ui?collection=components",
+    "/v1/ui?collection=documentation",
+    "/v1/ui?collection=primitives",
+    "/v1/ui?limit=0",
+    "/v1/ui?limit=abc",
+    "/v1/ui?node=-1",
+    "/v1/ui?node=2",
+    "/v1/ui?node=2&limit=5&offset=3",
+    "/v1/ui?node=999",
+    "/v1/ui?offset=570",
+    "/v1/ui?owner=framework",
+    "/v1/ui?owner=mzizi",
+    "/v1/ui?owner=nyuchi",
+    "/v1/ui?type=registry%3Abase",
+    "/v1/ui?type=registry%3Ablock",
+    "/v1/ui?type=registry%3Ahook",
+    "/v1/ui?type=registry%3Aitem",
+    "/v1/ui?type=registry%3Alib",
+    "/v1/ui?type=registry%3Atheme",
+    "/v1/ui?type=registry%3Aui",
+  ]),
+  // The chat message has a Rust build since v4.86.0: 404 before, 200 now.
+  "GET /v1/rs/mzizi-chat-message": {
+    allow: ["status", "header:cache-control", "body"],
+    why: REG_4870,
+  },
+};
 const EXPECTED = {
-  ...REG_4850_ENTRIES,
+  ...REG_4870_ENTRIES,
 };
 
 // ── Build the request list ─────────────────────────────────────────────────

@@ -24,6 +24,14 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Changed — the API serves registry 4.87.0 (2027-01-01)
+
+Refs mzizi-dev/mzizi-registry#956.
+
+- **Fixed:** `currency-input`, `send-money-flow` and `split-bill` keep the cents. In the code the API served before, typing 12.50 gave 1250.
+- **Added:** seven components, 741 in all: `map-zoom`, `map-parts`, `mzizi-map-sheet`, `mzizi-timeline-scrubber`, `mzizi-error-page`, `mzizi-connection-notice` and `mzizi-status-words`. `/v1/rs/mzizi-chat-message` has a Rust build.
+- **Changed:** the task parts, the map parts, the tokens and `/v1/changelog` (4.86.0 and 4.87.0).
+
 ### Security — `serde_json` and `url` move past known flaws (2026-12-29)
 
 Refs #72.
