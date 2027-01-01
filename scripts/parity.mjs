@@ -215,6 +215,10 @@ const REG_4870_ENTRIES = {
 };
 const EXPECTED = {
   ...REG_4870_ENTRIES,
+  "GET /v1/ui/app-brand-mark": {
+    allow: ["body"],
+    why: "The React brand mark imports ten pictures, and its document now carries them, as the Astro one does.",
+  },
 };
 
 // ── Build the request list ─────────────────────────────────────────────────

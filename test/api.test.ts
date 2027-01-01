@@ -208,6 +208,18 @@ describe("/v1/astro (mzizi-registry#397)", () => {
     for (const a of assets) expect(a.encoding).toBe("base64");
   });
 
+  it("ships the pictures a React part imports beside it", async () => {
+    const body = (await (
+      await get("/v1/ui/app-brand-mark")
+    ).json()) as AstroItem;
+    const pictures = body.files.filter((f) => f.encoding === "base64");
+    expect(pictures.length).toBe(
+      body.files[0]!.content.split('"./assets/').length - 1,
+    );
+    for (const p of pictures)
+      expect(p.target).toMatch(/^components\/ui\/assets\/.+\.png$/);
+  });
+
   it("404s a component with no Astro implementation, and an unknown name", async () => {
     const tsxOnly = await get("/v1/astro/accordion");
     expect(tsxOnly.status).toBe(404);

@@ -24,6 +24,13 @@ To see which registry commit production is serving, read the
 
 ## [Unreleased]
 
+### Added — a set answers on `/v1/ui`, and a React part's pictures come with it (2027-01-01)
+
+Closes #228. Refs mzizi-dev/mzizi-registry#976.
+
+- **A set answers.** A registry item filed under `sets` has parts and no file (`mz add profile`). `GET /v1/ui/{name}` answers it with its `registryDependencies`, where it said "No source code available". The registry pinned here has no sets yet.
+- **Pictures.** `GET /v1/ui/app-brand-mark` carries the ten images its source imports, in base64 with a `target` of `components/ui/assets/`, as `/v1/astro/app-brand-mark` does. Without them an installed header or footer did not build.
+
 ### Changed — the API serves registry 4.87.0 (2027-01-01)
 
 Refs mzizi-dev/mzizi-registry#956.

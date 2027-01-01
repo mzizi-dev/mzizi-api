@@ -197,13 +197,7 @@ pub fn ui_item(c: &Ctx) -> Reply {
     };
 
     let declared_files = component.files.as_deref().unwrap_or_default();
-    let is_data_item = js::truthy(component.css_vars.as_ref())
-        || js::truthy(component.css.as_ref())
-        || matches!(
-            component.kind.as_deref(),
-            Some("registry:base" | "registry:style")
-        );
-    if is_data_item && declared_files.is_empty() {
+    if declared_files.is_empty() && answers_without_files(&component) {
         let body = RegistryItemBody {
             css_vars: if_truthy(&component.css_vars),
             css: if_truthy(&component.css),
@@ -260,12 +254,54 @@ pub fn ui_item(c: &Ctx) -> Reply {
             encoding: None,
             mime: None,
         })
+        .chain(pictures(&component.name, &source))
         .collect();
     let body = RegistryItemBody {
         files: Some(files),
         ..item_head(&component)
     };
     json(&body, 200, CORS_CACHE)
+}
+
+/// An item whose document is complete with no file of its own: a theme, a base,
+/// or a set (`mz add profile`), which is only the list of its parts.
+fn answers_without_files(item: &RegistryItem) -> bool {
+    js::truthy(item.css_vars.as_ref())
+        || js::truthy(item.css.as_ref())
+        || matches!(
+            item.kind.as_deref(),
+            Some("registry:base" | "registry:style")
+        )
+        || item
+            .categories
+            .as_deref()
+            .is_some_and(|c| c.iter().any(|c| c == "sets"))
+}
+
+/// The pictures a React source imports (`./assets/<file>`), to install beside it.
+/// They are the ones its Astro build carries.
+fn pictures(name: &str, source: &str) -> Vec<ItemFile> {
+    if !source.contains("\"./assets/") {
+        return Vec::new();
+    }
+    data::read_astro(name)
+        .into_iter()
+        .flat_map(|doc| doc.files)
+        .filter(|f| f.encoding.as_deref() == Some("base64"))
+        .filter_map(|f| {
+            let file = f.path.rsplit('/').next()?.to_owned();
+            source
+                .contains(&format!("\"./assets/{file}\""))
+                .then(|| ItemFile {
+                    target: Some(format!("components/ui/assets/{file}")),
+                    path: f.path,
+                    kind: f.kind,
+                    content: f.content,
+                    encoding: f.encoding,
+                    mime: None,
+                })
+        })
+        .collect()
 }
 
 pub fn rs_item(c: &Ctx) -> Reply {
@@ -373,4 +409,19 @@ pub fn stats_options(_: &Ctx) -> Reply {
     let mut headers = STATS_CACHE.to_vec();
     headers.push(("Allow", "GET, OPTIONS"));
     Reply::empty(204, &headers)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_set_answers_with_no_file_of_its_own_and_a_part_does_not() {
+        let filed_under = |c: &str| RegistryItem {
+            categories: Some(vec![c.to_owned()]),
+            ..RegistryItem::default()
+        };
+        assert!(answers_without_files(&filed_under("sets")));
+        assert!(!answers_without_files(&filed_under("shell")));
+    }
 }
